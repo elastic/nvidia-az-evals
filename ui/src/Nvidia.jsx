@@ -275,6 +275,7 @@ function reportMarkup(html) {
   main.querySelector('.report-nav')?.remove();
   main.querySelector('#ui-evidence-lightbox')?.remove();
   main.querySelector('#brief-eyebrow')?.remove();
+  main.querySelectorAll('.setup-meta, .setup-footer').forEach((element) => element.remove());
   main.querySelectorAll('h1').forEach((heading) => {
     const subheading = doc.createElement('h2');
     [...heading.attributes].forEach((attr) => subheading.setAttribute(attr.name, attr.value));
@@ -486,29 +487,32 @@ function describeLegacyButton(el) {
   };
 }
 
-function UpgradedButton({ el, cfg }) {
+function UpgradedButton({ el, host, cfg }) {
   const { Comp, block, ...props } = cfg;
   const read = () => ({
     disabled: Boolean(el.disabled) || el.getAttribute('aria-disabled') === 'true',
     pressed: el.getAttribute('aria-pressed') === 'true',
     label: (el.textContent || '').replace(/\s*→\s*$/, '').trim(),
+    hidden: el.hidden || el.style.display === 'none' || el.getAttribute('aria-hidden') === 'true',
   });
   const [state, setState] = useState(read);
   useEffect(() => {
     const sync = () => setState((prev) => {
       const next = read();
-      return prev.disabled === next.disabled && prev.pressed === next.pressed && prev.label === next.label ? prev : next;
+      return prev.disabled === next.disabled && prev.pressed === next.pressed && prev.label === next.label && prev.hidden === next.hidden ? prev : next;
     });
     const observer = new MutationObserver(sync);
     observer.observe(el, { attributes: true, characterData: true, childList: true, subtree: true });
     return () => observer.disconnect();
   }, [el]);
+  useLayoutEffect(() => { host.hidden = state.hidden; }, [host, state.hidden]);
+  if (state.hidden) return null;
   return (
     <Comp
       {...props}
       {...(state.pressed ? { color: 'primary', fill: true } : {})}
       isDisabled={state.disabled}
-      aria-pressed={el.hasAttribute('aria-pressed') ? state.pressed : undefined}
+      isSelected={el.hasAttribute('aria-pressed') ? state.pressed : undefined}
       onClick={() => el.click()}
     >
       {state.label}
@@ -558,7 +562,7 @@ function ReportButtons({ rootRef, ready }) {
     observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [rootRef, ready]);
-  return items.map(({ el, host, cfg, key }) => createPortal(<UpgradedButton el={el} cfg={cfg} />, host, String(key)));
+  return items.map(({ el, host, cfg, key }) => createPortal(<UpgradedButton el={el} host={host} cfg={cfg} />, host, String(key)));
 }
 
 function UpgradedAccordion({ el, id }) {
@@ -1038,6 +1042,9 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
       flex-direction: column;
       gap: 24px;
     }
+    #customer-setup > .setup-page {
+      margin: 0;
+    }
     h1:not([class*='eui']),
     h2:not([class*='eui']),
     h3:not([class*='eui']),
@@ -1481,9 +1488,39 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
     .ui-evidence-cards,
     .supplementary-links {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: ${euiTheme.size.l};
     }
+    .case-costs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .case-costs .metric-note:last-child {
+      margin-block-end: 0;
+    }
+    .timing-lanes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: ${euiTheme.size.l};
+      margin-block: ${euiTheme.size.s} ${euiTheme.size.base};
+    }
+    .timing-value {
+      display: flex;
+      align-items: baseline;
+      gap: ${euiTheme.size.m};
+      margin: 0 0 ${euiTheme.size.xs};
+      font-variant-numeric: tabular-nums;
+    }
+    .timing-scope {
+      margin: 0;
+    }
+    .setup-page ul,
+    .setup-page ol {
+      padding-inline-start: ${euiTheme.size.l};
+      margin-block: ${euiTheme.size.m};
+    }
+    .setup-page ul { list-style: disc; }
+    .setup-page ol { list-style: decimal; }
+    .setup-page li + li { margin-block-start: ${euiTheme.size.s}; }
     .case-observations {
       margin-block: ${euiTheme.size.l};
     }
@@ -1574,7 +1611,9 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
     }
     #score-anchor-table dd {
       margin: 0;
-      white-space: nowrap;
+      min-inline-size: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .worker-comparison-card {
       display: flex;
@@ -1805,6 +1844,12 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
       padding: ${euiTheme.size.m};
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+    .scenario-card pre,
+    .nvidia-btn-host[data-kind~='supplementary-scope'] pre,
+    #exact-test-records pre {
+      max-block-size: 32rem;
+      overflow: auto;
     }
     p code,
     li code,
@@ -2138,6 +2183,43 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
     .lane-evidence dd {
       overflow-wrap: anywhere;
     }
+    .review-findings,
+    .lane-evidence .review-findings,
+    .nvidia-btn-host[data-kind~='supplementary-scope'] .review-findings {
+      list-style: none;
+      margin: 0 0 ${euiTheme.size.base};
+      padding: 0;
+    }
+    .review-findings > li,
+    .lane-evidence .review-findings > li,
+    .nvidia-btn-host[data-kind~='supplementary-scope'] .review-findings > li {
+      margin: 0;
+      padding-block: ${euiTheme.size.m};
+      border-top: ${euiTheme.border.width.thin} solid ${euiTheme.colors.borderBasePlain};
+    }
+    .review-finding-label {
+      display: block;
+      margin-bottom: ${euiTheme.size.xs};
+      color: ${euiTheme.colors.textHeading};
+      font-size: ${euiTheme.base * 0.875}px;
+      font-weight: ${euiTheme.font.weight.semiBold};
+      line-height: 1.4;
+    }
+    .review-finding-text,
+    .lane-evidence .review-finding-text {
+      margin: 0;
+      text-align: start;
+      font-weight: ${euiTheme.font.weight.regular};
+      line-height: 1.5;
+    }
+    .review-finding-scope,
+    .lane-evidence .review-finding-scope {
+      margin: ${euiTheme.size.s} 0 0;
+      font-size: ${euiTheme.base * 0.8125}px;
+      line-height: 1.5;
+      text-align: start;
+      color: ${euiTheme.colors.textSubdued};
+    }
     .lane-evidence ul {
       margin: 0 0 ${euiTheme.size.base};
       padding-inline-start: ${euiTheme.size.l};
@@ -2162,6 +2244,22 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
       text-align: end;
       font-weight: ${euiTheme.font.weight.semiBold};
       color: ${euiTheme.colors.textHeading};
+    }
+    .facts {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .facts > dd {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    .facts .facts {
+      display: block;
+    }
+    .facts .facts > dt,
+    .facts .facts > dd {
+      white-space: normal;
+      text-align: start;
     }
     div.nvidia-btn-host[data-group] {
       margin-top: ${euiTheme.size.s};
@@ -2334,6 +2432,24 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
     }
     [hidden] {
       display: none !important;
+    }
+    @media (max-width: 1199px) {
+      .timing-lanes,
+      .evidence-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .case-heading {
+        flex-direction: column;
+        gap: ${euiTheme.size.s};
+      }
+      .case-heading > div {
+        min-inline-size: 0;
+      }
+      .case-id {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+        text-align: start;
+      }
     }
     @media (max-width: ${euiTheme.breakpoint.m}px) {
       header,

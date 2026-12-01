@@ -6028,9 +6028,9 @@
       "semantic_status": "QUALIFIED_COMPONENT_KI_WRITE_ONLY_GATE_INHERITANCE_FAILED",
       "lifecycle_status": "COMPONENT_PARENT_COMPLETED_RUN_INCOMPLETE_GATE_BLOCKED",
       "findings": [
-        "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+        "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
         "Original service-account write denial and behavior-query failure remain.",
-        "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account.",
+        "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account.",
         "Service account inheritance requires a parent executing as a service account."
       ],
       "input_tokens": null,
@@ -6203,9 +6203,9 @@
       "judgment": {
         "status": "QUALIFIED_COMPONENT_KI_WRITE_ONLY_GATE_INHERITANCE_FAILED",
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account.",
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account.",
           "Service account inheritance requires a parent executing as a service account."
         ],
         "rubric_score": null,
@@ -6284,9 +6284,9 @@
       "semantic_status": "PASS_BOUNDED_HUMAN_NATIVE_NO_HIT_PACKAGE_COMPONENT",
       "lifecycle_status": "COMPONENT_NATIVE_PACKAGE_SUCCEEDED",
       "findings": [
-        "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+        "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
         "Original service-account write denial and behavior-query failure remain.",
-        "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account."
+        "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account."
       ],
       "input_tokens": null,
       "output_tokens": null,
@@ -6458,9 +6458,9 @@
       "judgment": {
         "status": "PASS_BOUNDED_HUMAN_NATIVE_NO_HIT_PACKAGE_COMPONENT",
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account."
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account."
         ],
         "rubric_score": null,
         "source": {

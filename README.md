@@ -34,7 +34,7 @@ Open `http://localhost:8080/`. The `/nvidia/` entry remains available for compat
 
 The entry is `index.html`; React source is in `ui/src/`, built assets in `assets/ui/`, and report content/data/setup examples in `nvidia/`. `nvidia/report.html` supplies the report markup. `scripts/sanitize_public.py` documents the public-derivative transformation; apply it only to a fresh private-package working copy before preparing public derivatives, never to a running deployment. Generated public artifacts are inspected and manifested before publication.
 
-The report markup is included in the built JavaScript so the download also works offline. Extract `nvidia/alertzero-customer-brief-html.zip` and open `nvidia-az-report/index.html`. Public run-link and screenshot omissions also apply to the offline bundle; it contains no private source package.
+The build synchronizes the public setup ZIP hash, applies an explicit display-only narrative map and stamps the UI URL with a content hash. Reviewer notes use readable labels; raw model outputs, measurements and source records are retained. The report markup is included in the built JavaScript so the download also works offline. Extract `nvidia/alertzero-customer-brief-html.zip` and open `nvidia-az-report/index.html`. Public run-link and screenshot omissions also apply to the offline bundle; it contains no private source package.
 
 After editing sanitized content, rebuild the UI, generate the PDF with Python `reportlab`, then rebuild download archives and public hashes:
 
@@ -43,6 +43,8 @@ python3 scripts/build_public_pdf.py
 python3 scripts/package_public.py
 ```
 
+The full-screen inference diagram uses the same EUI component as the report at `index.html?view=traffic`; deployment and traffic-mode choices persist in the URL. The legacy diagram URL redirects to this view.
+
 The PDF is a new public derivative containing the deployment diagram, measured results, context findings, complete setup text and sanitized case summaries. It replaces the prior private PDF; it is not a byte-identical export of the interactive page.
 
 ## GitHub Pages
@@ -50,3 +52,5 @@ The PDF is a new public derivative containing the deployment diagram, measured r
 Publish the repository root from the configured Pages branch. `CNAME` declares `nvidia-az.secpms.co`; DNS must point the custom subdomain to the Pages service and HTTPS must be enabled after domain validation. `.nojekyll` preserves static assets. Keep the generated UI bundle committed with source changes.
 
 The customer setup kit is reconstructed from the tested/restored configuration and checked offline. It has not been installed on a second clean customer host. Customers must obtain the supported model/image entitlement, create their own credentials and complete workload and quality acceptance. The 256K setting is a candidate for representative replay, not an already validated replacement for the restored 1M baseline.
+
+The presentation audit and release checks are recorded in [STYLE-AUDIT.md](STYLE-AUDIT.md) and [VALIDATION.md](VALIDATION.md).

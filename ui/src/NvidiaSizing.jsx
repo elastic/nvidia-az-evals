@@ -91,17 +91,17 @@ function EightGpuObservations({ profiles }) {
 function HistoricalEvidence({ profiles }) {
   const columns = [
     { name: 'Historical arm', field: 'label', render: (v, p) => <span><strong>{v}</strong><br />{p.concurrency} pipelines in flight</span> },
-    { name: 'Observed pipelines / hour', field: 'rate', align: 'right', render: (v) => num(v * 60) },
-    { name: 'Mean / sample p95 (s)', field: 'mean_s', align: 'right', render: (v, p) => `${num(v)} / ${num(p.p95_s)}` },
-    { name: 'NVML time active', field: 'gpu_busy', align: 'right', render: (v) => `${num(v)}%` },
-    { name: 'Core checks / 20', field: 'core_pass', align: 'right', render: (v) => `${v}/20` },
+    { name: <span>Observed<br />pipelines/hour</span>, field: 'rate', align: 'right', render: (v) => num(v * 60) },
+    { name: <span>Mean / sample<br />p95 (seconds)</span>, field: 'mean_s', align: 'right', render: (v, p) => `${num(v)} / ${num(p.p95_s)}` },
+    { name: <span>NVML<br />time active</span>, field: 'gpu_busy', align: 'right', render: (v) => `${num(v)}%` },
+    { name: <span>Core checks<br />/ 20</span>, field: 'core_pass', align: 'right', render: (v) => `${v}/20` },
   ];
   const tokenColumns = [
-    { name: 'Historical arm / cap', field: 'label', render: (v, p) => `${v} / ${p.concurrency}` },
-    { name: 'Model calls', field: 'token_usage.model_RPCs', align: 'right', render: (v) => whole(v) },
-    { name: 'Input tokens', field: 'token_usage.input_tokens', align: 'right', render: (v) => whole(v) },
-    { name: 'Cached input subset', field: 'token_usage.cached_input_tokens_subset', align: 'right', render: (v) => whole(v) },
-    { name: 'Output tokens', field: 'token_usage.output_tokens_including_reasoning', align: 'right', render: (v) => whole(v) },
+    { name: <span>Historical arm<br />/ cap</span>, field: 'label', render: (v, p) => `${v} / ${p.concurrency}` },
+    { name: <span>Model<br />calls</span>, field: 'token_usage.model_RPCs', align: 'right', render: (v) => whole(v) },
+    { name: <span>Input<br />tokens</span>, field: 'token_usage.input_tokens', align: 'right', render: (v) => whole(v) },
+    { name: <span>Cached input<br />subset</span>, field: 'token_usage.cached_input_tokens_subset', align: 'right', render: (v) => whole(v) },
+    { name: <span>Output<br />tokens</span>, field: 'token_usage.output_tokens_including_reasoning', align: 'right', render: (v) => whole(v) },
   ];
   return <EuiPanel hasBorder paddingSize="l"><EuiAccordion id="historical-load-tests" buttonContent="Inspect all four historical load-test arms and exact token totals" paddingSize="m"><EuiText size="s"><p>The two-GPU arm used Super 120B; the four- and eight-GPU arms used Ultra 550B with differing candidate settings. Tests were capped at five or ten pipelines. Their differences cannot establish GPU-scaling efficiency, equivalent quality, cost effectiveness, users per node, or H100/H200 performance. Every arm completed 20 pipelines and failed its historical quality gate.</p></EuiText><EuiSpacer size="m" /><EuiBasicTable tableCaption="Historical diagnostic arms, not a hardware scaling comparison" items={profiles} columns={columns} rowHeader="label" responsiveBreakpoint="m" /><EuiSpacer size="l" /><EuiTitle size="xs"><h3>Exact retained token totals</h3></EuiTitle><EuiSpacer size="m" /><EuiBasicTable tableCaption="Exact token totals for the four historical load tests" items={profiles} columns={tokenColumns} rowHeader="label" responsiveBreakpoint="m" /><EuiSpacer size="s" /><EuiText size="xs" color="subdued">Cached input is already included in input. Output includes visible output and reasoning. Separate native-worker and neutral-pair addenda are not included here.</EuiText></EuiAccordion></EuiPanel>;
 }

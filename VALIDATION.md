@@ -10,3 +10,19 @@
 - The HTML ZIP contains the built UI, local assets and sanitized report data. File structure, archive integrity and local references were checked. The automated browser permits HTTP/HTTPS only, so opening the extracted `file://` entry directly was not browser-tested.
 
 These checks validate the publication, not a new model configuration or benchmark. The 256K profile remains a proposed evaluation option. Historical candidate quality failures and the separately supplied NVIDIA AIPerf benchmark retain their stated limitations.
+
+## Readability and fullscreen follow-up
+
+- Attribution corrected throughout: evaluated by Elastic and validated by NVIDIA.
+- Reviewed 125 exact authored-narrative display corrections and six assessment labels. No heuristic word splitting or rewriting of raw JSON/model answers is used.
+- All numeric values and 219 retained model/output packets match the preceding report version. Authored operator-name references were anonymized in public derivatives.
+- Expanded findings checked in light and dark at actual 1000, 1280 and 1440px viewports. Evidence stacks at 1000px and uses two columns where space permits; no page overflow was found.
+- All 69 scenario-card headings checked at 1000px without clipping. Rubric descriptions wrap, historical table headers use explicit line breaks, and raw evidence scrolls internally.
+- Rapid successive section jumps settle on the latest target; setup Next-stage navigation was checked.
+- All nine fullscreen deployment/traffic combinations show the correct GPU count and preserve selection in the URL. Back navigation retains selection, and the legacy diagram URL redirects correctly.
+- The eight-GPU fullscreen diagram fits at 1280x720. A 3840px viewport keeps the canvas centered at 1400px, with no horizontal overflow. Both themes were visually checked.
+- Public setup archives now use deterministic ZIP metadata; embedded setup hashes and UI cache versions are synchronized during the build.
+
+## Extended presentation audit
+
+See [STYLE-AUDIT.md](STYLE-AUDIT.md) for defects, corrections, exact coverage and limits. All 69 comparison/main evidence panels and all 13 setup stages were exercised. The final preview also passed 760px page-width checks, a 390px full-screen diagram check, empty-filter feedback, EUI selection-state checks, bounded raw-evidence checks and a fresh console check. The 33-page PDF was regenerated and all pages were reviewed in contact sheets. Raw measurements and retained model outputs remain unchanged.

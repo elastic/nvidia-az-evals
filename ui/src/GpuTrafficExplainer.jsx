@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { css, keyframes } from '@emotion/react';
 import {
+  EuiAccordion,
   EuiBadge,
   EuiButton,
   EuiButtonEmpty,
@@ -18,6 +19,7 @@ import {
 } from '@elastic/eui';
 import { sitePath } from './site';
 import { scrollToId } from './nvidiaChrome';
+import { readTrafficSelection, trafficQuery } from './trafficLocation';
 
 const ANIMATE_QUEUE_KEY = '__nvidiaAnimateDeploymentQueue';
 const EXPLAINER_TITLE_ID = 'gpu-traffic-explainer-title';
@@ -287,7 +289,7 @@ const pulse = keyframes`
   50% { box-shadow: 0 0 0 3px var(--gpu-pulse); }
 `;
 
-function useStyles() {
+function useStyles(fullscreen = false) {
   const { euiTheme } = useEuiTheme();
   const colors = euiTheme.colors;
   return useMemo(() => {
@@ -427,7 +429,7 @@ function useStyles() {
         min-height: ${narrow ? '44px' : 0};
       `,
       verticalGap: css`
-        height: 44px;
+        height: ${fullscreen ? '24px' : '44px'};
       `,
       nodeCard: (active, narrow) => css`
         ${cardBase};
@@ -457,7 +459,7 @@ function useStyles() {
         gap: ${euiTheme.size.s};
         /* Keep clear of the centre lane that drops from Secure ingress to the router. */
         max-width: calc(50% - ${euiTheme.size.l});
-        margin: 0 0 ${euiTheme.size.m};
+        margin: 0 0 ${fullscreen ? euiTheme.size.s : euiTheme.size.m};
         font-weight: ${euiTheme.font.weight.medium};
         color: ${colors.textHeading};
       `,
@@ -488,7 +490,7 @@ function useStyles() {
         flex: 1 1 0;
         min-width: 0;
         max-width: 560px;
-        padding: ${euiTheme.size.m};
+        padding: ${fullscreen ? euiTheme.size.s : euiTheme.size.m};
         background: ${color ? `color-mix(in srgb, ${color} 7%, ${colors.backgroundBasePlain})` : colors.backgroundBasePlain};
       `,
       replicaHeader: css`
@@ -496,7 +498,7 @@ function useStyles() {
         flex-wrap: wrap;
         align-items: center;
         gap: ${euiTheme.size.s};
-        margin-bottom: ${euiTheme.size.s};
+        margin-bottom: ${fullscreen ? euiTheme.size.xs : euiTheme.size.s};
       `,
       replicaTitle: css`
         font-weight: ${euiTheme.font.weight.medium};
@@ -506,12 +508,14 @@ function useStyles() {
         gap: ${euiTheme.size.xs};
       `,
       statusChip: css`
+        display: inline-block;
+        max-width: 100%;
         margin-left: auto;
         padding: 1px ${euiTheme.size.s};
         border-radius: ${euiTheme.border.radius.small};
         border: ${euiTheme.border.width.thin} solid ${colors.borderBaseSubdued};
         color: ${colors.textSubdued};
-        white-space: nowrap;
+        white-space: normal;
       `,
       gpuGrid: (columns) => css`
         display: grid;
@@ -557,7 +561,7 @@ function useStyles() {
         color: ${colors.textSubdued};
       `,
       caption: css`
-        min-height: 2.6em;
+        min-height: ${fullscreen ? '1.5em' : '2.6em'};
         margin: 0;
       `,
       legend: css`
@@ -644,7 +648,7 @@ function useStyles() {
         particleText: colors.backgroundBasePlain,
       },
     };
-  }, [euiTheme, colors]);
+  }, [euiTheme, colors, fullscreen]);
 }
 
 // ---------------------------------------------------------------------------
@@ -700,15 +704,18 @@ export function GpuTrafficExplainer({
   description = 'Compare the two-, four- and eight-B200 layouts, one server at a time. This is an explainer with simulated traffic and illustrative timing, not live telemetry or a performance benchmark.',
   defaultProfile = 'ultra8',
   defaultScenario = 'single',
+  fullscreen = false,
+  onSelectionChange,
 }) {
   const { euiTheme } = useEuiTheme();
-  const styles = useStyles();
+  const styles = useStyles(fullscreen);
   const [reduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 
-  const [profile, setProfileState] = useState(PROFILES[defaultProfile] ? defaultProfile : 'ultra8');
-  const [scenario, setScenarioState] = useState(MODES[defaultScenario] ? defaultScenario : 'single');
+  const [initialSelection] = useState(() => readTrafficSelection(window.location.search, window.location.hash, { profile: defaultProfile, scenario: defaultScenario }));
+  const [profile, setProfileState] = useState(initialSelection.profile);
+  const [scenario, setScenarioState] = useState(initialSelection.scenario);
   const [t, setTState] = useState(0);
   const [playing, setPlayingState] = useState(!reduced);
 
@@ -730,6 +737,9 @@ export function GpuTrafficExplainer({
   useEffect(() => {
     scenarioRef.current = scenario;
   }, [scenario]);
+  useEffect(() => {
+    onSelectionChange?.({ profile, scenario });
+  }, [onSelectionChange, profile, scenario]);
 
   const restart = useCallback(
     (play) => {
@@ -966,11 +976,15 @@ export function GpuTrafficExplainer({
   const replicaLetter = (index) => (index === 0 ? 'A' : 'B');
   const titleId = EXPLAINER_TITLE_ID;
   const deploymentLabelId = 'gpu-traffic-explainer-deployment';
+  const SupportingContainer = fullscreen ? EuiAccordion : React.Fragment;
 
   return (
     <>
-      <EuiPanel hasBorder paddingSize="l" id="explainer" panelRef={panelRef} aria-labelledby={titleId}>
-        <div css={styles.header}>
+      <EuiPanel hasBorder paddingSize={fullscreen ? 'm' : 'l'} id="explainer" panelRef={panelRef} aria-label={fullscreen ? title : undefined} aria-labelledby={fullscreen ? undefined : titleId}>
+        {fullscreen ? <EuiFlexGroup gutterSize="s" alignItems="center" responsive={false} wrap>
+          <EuiFlexItem grow={false}><EuiBadge color="hollow">Simulated</EuiBadge></EuiFlexItem>
+          <EuiFlexItem><EuiText size="xs" color="subdued"><p>Illustrative routing and timing; not live telemetry or measured performance.</p></EuiText></EuiFlexItem>
+        </EuiFlexGroup> : <div css={styles.header}>
           <div css={styles.headerCopy}>
             <EuiTitle size="s">
               <h2 id={titleId}>{title}</h2>
@@ -982,22 +996,35 @@ export function GpuTrafficExplainer({
           </div>
           <div css={styles.headerActions}>
             <EuiBadge color="hollow">Simulated</EuiBadge>
-            <EuiButtonEmpty
+            {!fullscreen ? <EuiButtonEmpty
               size="s"
               iconType="external"
               iconSide="right"
-              href={sitePath('nvidia/assets/alertzero-gpu-traffic.html')}
+              href={`${sitePath('index.html')}?${trafficQuery({ profile, scenario }, true)}`}
               target="_blank"
               rel="noopener noreferrer"
             >
               Open full screen
-            </EuiButtonEmpty>
+            </EuiButtonEmpty> : null}
           </div>
-        </div>
+        </div>}
 
-        <EuiSpacer size="l" />
+        <EuiSpacer size={fullscreen ? 's' : 'l'} />
 
-        <EuiText size="xs">
+        {fullscreen ? <>
+          <EuiFlexGroup gutterSize="m" alignItems="center" responsive={false} wrap>
+            <EuiFlexItem grow={false}><EuiText size="s"><strong>Deployment</strong></EuiText></EuiFlexItem>
+            <EuiFlexItem grow={false} css={css`max-inline-size: 100%;`}>
+              <EuiButtonGroup legend="Deployment" type="single" variant="selection" buttonSize="s" wrap idSelected={profile} onChange={(id) => setProfile(id, true)}>
+                {PROFILE_ORDER.map((key) => {
+                  const label = deploymentLabel(key);
+                  return <EuiButton key={key} id={key} aria-label={`${label.gpus}, ${label.model}, ${label.replicas}`} data-test-subj={`gpu-traffic-deployment-${key}`}>{label.gpus} · {label.model}</EuiButton>;
+                })}
+              </EuiButtonGroup>
+            </EuiFlexItem>
+            <EuiFlexItem><EuiText size="xs" color="subdued"><p>{deploymentLabel(profile).replicas}</p></EuiText></EuiFlexItem>
+          </EuiFlexGroup>
+        </> : <><EuiText size="xs">
           <p id={deploymentLabelId} css={styles.deploymentTitle}>
             Deployment
           </p>
@@ -1035,6 +1062,7 @@ export function GpuTrafficExplainer({
             );
           })}
         </div>
+        </>}
 
         {profile === 'super2' ? (
           <>
@@ -1043,7 +1071,7 @@ export function GpuTrafficExplainer({
           </>
         ) : null}
 
-        <EuiSpacer size="l" />
+        <EuiSpacer size={fullscreen ? 's' : 'l'} />
 
         <div css={styles.controlsRow}>
           <div>
@@ -1178,7 +1206,7 @@ export function GpuTrafficExplainer({
                           <span css={styles.statusChip}>{status}</span>
                         </EuiText>
                       </div>
-                      <div css={styles.gpuGrid(config.tp === 1 ? 1 : 2)}>
+                      <div css={styles.gpuGrid(fullscreen && !narrow ? config.tp : config.tp === 1 ? 1 : 2)}>
                         {Array.from({ length: config.tp }, (__, j) => (
                           <div key={j} css={styles.gpuCell(color, !reduced, warm)}>
                             <EuiText size="xs">
@@ -1247,7 +1275,7 @@ export function GpuTrafficExplainer({
           </div>
         </EuiPanel>
 
-        <EuiSpacer size="m" />
+        <EuiSpacer size={fullscreen ? 's' : 'm'} />
 
         <EuiText size="s" color="subdued">
           <p css={styles.caption} data-test-subj="gpu-traffic-caption">
@@ -1260,11 +1288,12 @@ export function GpuTrafficExplainer({
           </p>
         </EuiScreenReaderOnly>
 
-        <EuiSpacer size="m" />
+        <EuiSpacer size={fullscreen ? 's' : 'm'} />
 
         <div css={styles.controlsRow}>
           <EuiButton
             size="s"
+            fill={fullscreen}
             iconType={ended ? 'refresh' : playing ? 'pause' : 'play'}
             onClick={togglePlay}
             aria-label={`${playLabel} animation`}
@@ -1276,12 +1305,13 @@ export function GpuTrafficExplainer({
         </div>
       </EuiPanel>
 
-      <EuiSpacer size="l" />
+      <EuiSpacer size={fullscreen ? 's' : 'l'} />
 
+      <SupportingContainer {...(fullscreen ? { id: 'gpu-traffic-notes', buttonContent: 'Notes and evidence sources', paddingSize: 'm' } : {})}>
       <div css={styles.belowGrid}>
         <div>
           <EuiTitle size="xxs">
-            <h3>Notes</h3>
+            {fullscreen ? <h2>Notes</h2> : <h3>Notes</h3>}
           </EuiTitle>
           <EuiSpacer size="s" />
           <EuiText size="s">
@@ -1294,7 +1324,7 @@ export function GpuTrafficExplainer({
         </div>
         <div>
           <EuiTitle size="xxs">
-            <h3>Evidence sources</h3>
+            {fullscreen ? <h2>Evidence sources</h2> : <h3>Evidence sources</h3>}
           </EuiTitle>
           <EuiSpacer size="s" />
           <ul css={styles.evidenceList}>
@@ -1331,6 +1361,7 @@ export function GpuTrafficExplainer({
           </ul>
         </div>
       </div>
+      </SupportingContainer>
     </>
   );
 }

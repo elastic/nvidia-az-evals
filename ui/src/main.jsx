@@ -3,6 +3,7 @@ import { css } from '@emotion/react';
 import { createRoot } from 'react-dom/client';
 import { EuiIcon, EuiLoadingSpinner, EuiProvider, EuiText, EuiTitle, useEuiTheme } from '@elastic/eui';
 import { Nvidia } from './Nvidia';
+import { TrafficPage } from './TrafficPage';
 
 const STORAGE_KEY = 'soc-eval-color-mode';
 const SPLASH_SEEN_KEY = 'soc-eval-desktop-splash';
@@ -58,13 +59,17 @@ function DesktopSplash() {
 }
 
 function readColorMode() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  return stored === 'dark' ? 'dark' : 'light';
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
 }
 
 function Root() {
+  const trafficView = new URLSearchParams(window.location.search).get('view') === 'traffic';
   const [colorMode, setColorMode] = useState(readColorMode);
-  const [splash, setSplash] = useState(splashNeeded);
+  const [splash, setSplash] = useState(() => !trafficView && splashNeeded());
 
   useEffect(() => {
     document.documentElement.style.colorScheme = colorMode;
@@ -85,7 +90,7 @@ function Root() {
   function toggleColorMode() {
     setColorMode((mode) => {
       const next = mode === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(STORAGE_KEY, next);
+      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* Storage can be unavailable in an offline/private window. */ }
       return next;
     });
   }
@@ -95,7 +100,9 @@ function Root() {
     <EuiProvider colorMode={colorMode}>
       <PageCanvas />
       {splash ? <DesktopSplash /> : null}
-      <Nvidia colorMode={colorMode} onToggleColorMode={toggleColorMode} />
+      {trafficView
+        ? <TrafficPage colorMode={colorMode} onToggleColorMode={toggleColorMode} />
+        : <Nvidia colorMode={colorMode} onToggleColorMode={toggleColorMode} />}
     </EuiProvider>
   );
 }

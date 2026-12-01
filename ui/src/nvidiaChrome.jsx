@@ -67,26 +67,47 @@ function headerClearance() {
   return header + 16;
 }
 
+let cancelPendingScrollCorrection = null;
+
 export function scrollToId(id, { focus } = {}) {
   const target = document.getElementById(id);
   if (!target) return;
+  cancelPendingScrollCorrection?.();
   const top = target.getBoundingClientRect().top + window.scrollY - headerClearance();
   window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   // Content above the target (lazy images, accordions) can resize while the scroll runs, so once the page
   // has stopped moving, check that the target is where it should be and correct it.
   let last = -1;
   let ticks = 0;
+  let cancelled = false;
+  const cancel = () => {
+    if (cancelled) return;
+    cancelled = true;
+    window.clearInterval(settle);
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', onScrollKey);
+    if (cancelPendingScrollCorrection === cancel) cancelPendingScrollCorrection = null;
+  };
+  const onScrollKey = (event) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) cancel();
+  };
   const settle = window.setInterval(() => {
+    if (cancelled) return;
     ticks += 1;
     const moving = Math.abs(window.scrollY - last) > 1;
     last = window.scrollY;
     if (moving && ticks < 40) return;
-    window.clearInterval(settle);
+    cancel();
     const el = document.getElementById(id);
     if (!el) return;
     const want = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerClearance());
     if (Math.abs(want - window.scrollY) > 8) window.scrollTo({ top: want, behavior: 'auto' });
   }, 150);
+  cancelPendingScrollCorrection = cancel;
+  window.addEventListener('wheel', cancel, { passive: true });
+  window.addEventListener('touchstart', cancel, { passive: true });
+  window.addEventListener('keydown', onScrollKey);
   const url = new URL(window.location.href);
   url.hash = id;
   window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
@@ -147,7 +168,7 @@ export function NvidiaHero({ titleRef }) {
             line-height: 25px;
           `}
         >
-          AlertZero evaluated by Elastic and validated by NVIDIA: results, workload planning, setup, and public evidence.
+          Reference architecture, measured performance, test results and setup guidance for AlertZero on NVIDIA NIM.
         </p>
         <p
           css={css`

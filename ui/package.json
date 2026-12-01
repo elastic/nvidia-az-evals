@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prebuild": "python3 ../scripts/prepare_public_content.py",
+    "postbuild": "python3 ../scripts/stamp_public_assets.py",
     "build": "vite build"
   },
   "dependencies": {
