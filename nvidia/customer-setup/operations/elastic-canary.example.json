@@ -1,0 +1,7 @@
+{
+  "elasticsearch_url": "https://YOUR_CUSTOMER_ELASTICSEARCH_ENDPOINT",
+  "inference_id": "nim-alertzero",
+  "api_key": "REPLACE_WITH_CUSTOMER_MONITOR_INFERENCE_API_KEY_ENCODED_VALUE",
+  "timeout_s": 30,
+  "status_file": "/var/lib/nim-operations/elastic-status.json"
+}

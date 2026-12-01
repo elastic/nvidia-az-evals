@@ -1,0 +1,129 @@
+# Reconstructed from the verified running baseline; this portable manifest has not been launched on a clean customer host.
+# Binding frontend to localhost is deliberate ingress hardening relative to the original host.
+name: nim-alertzero-ultra8
+services:
+  etcd:
+    container_name: nim3-etcd
+    hostname: nim3-etcd
+    networks:
+      nim-net:
+        aliases: [nim3-etcd]
+    image: quay.io/coreos/etcd@sha256:758d909e35dc0fd7327ddbacb30f12291a7dad7ca097f3d647700b482ce0d23e
+    entrypoint: []
+    command:
+    - /usr/local/bin/etcd
+    - --advertise-client-urls
+    - http://nim3-etcd:2379
+    - --listen-client-urls
+    - http://0.0.0.0:2379
+    restart: unless-stopped
+  frontend:
+    container_name: nim3-frontend
+    image: nvcr.io/nim/nvidia/model-free-nim@sha256:519c90a2460665bf6e9519340754e36a01a135708d61eefcff1e71eb4fcdc7a5
+    entrypoint:
+    - /opt/nim/start_server.sh
+    command:
+    - --trust-remote-code
+    env_file:
+    - /etc/nim-operations/ngc.env
+    - env/frontend.env
+    volumes:
+    - type: bind
+      source: ${NIM_MODEL_ROOT:?Set NIM_MODEL_ROOT to your local model directory}
+      target: /models
+      read_only: true
+      bind:
+        create_host_path: false
+    ports:
+    - 127.0.0.1:${NIM_FRONTEND_PORT:-8000}:8000
+    shm_size: 67108864
+    ipc: private
+    depends_on:
+    - etcd
+    restart: unless-stopped
+    networks:
+    - nim-net
+  worker0:
+    container_name: nim3-worker-0
+    image: nvcr.io/nim/nvidia/model-free-nim@sha256:519c90a2460665bf6e9519340754e36a01a135708d61eefcff1e71eb4fcdc7a5
+    entrypoint:
+    - /opt/nim/start_server.sh
+    command:
+    - /opt/nim/start_server.sh
+    env_file:
+    - /etc/nim-operations/ngc.env
+    - env/worker0.env
+    volumes:
+    - type: bind
+      source: ${NIM_MODEL_ROOT:?Set NIM_MODEL_ROOT to your local model directory}
+      target: /models
+      read_only: true
+      bind:
+        create_host_path: false
+    shm_size: 68719476736
+    ipc: private
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    depends_on:
+    - etcd
+    restart: unless-stopped
+    networks:
+    - nim-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            device_ids:
+            - '0'
+            - '1'
+            - '2'
+            - '3'
+            capabilities:
+            - gpu
+  worker1:
+    container_name: nim3-worker-1
+    image: nvcr.io/nim/nvidia/model-free-nim@sha256:519c90a2460665bf6e9519340754e36a01a135708d61eefcff1e71eb4fcdc7a5
+    entrypoint:
+    - /opt/nim/start_server.sh
+    command:
+    - /opt/nim/start_server.sh
+    env_file:
+    - /etc/nim-operations/ngc.env
+    - env/worker1.env
+    volumes:
+    - type: bind
+      source: ${NIM_MODEL_ROOT:?Set NIM_MODEL_ROOT to your local model directory}
+      target: /models
+      read_only: true
+      bind:
+        create_host_path: false
+    shm_size: 68719476736
+    ipc: private
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    depends_on:
+    - etcd
+    restart: unless-stopped
+    networks:
+    - nim-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            device_ids:
+            - '4'
+            - '5'
+            - '6'
+            - '7'
+            capabilities:
+            - gpu
+networks:
+  nim-net:
+    name: nemotron-dynamo-net
+    driver: bridge

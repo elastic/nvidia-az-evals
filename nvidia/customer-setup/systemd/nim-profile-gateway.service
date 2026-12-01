@@ -1,0 +1,29 @@
+[Unit]
+Description=Authenticated NIM reasoning-profile gateway
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+# Root-owned mode 0600; NIM_GATEWAY_TOKEN=<secret>. Never place in outputs.
+EnvironmentFile=/etc/nim-operations/gateway.env
+Environment=NIM_GATEWAY_GZIP_ENABLED=1
+Environment=NIM_GATEWAY_MAX_INFLIGHT=64
+ExecStart=/usr/bin/python3 -I /opt/nim-operations/nim_production_gzip_gateway.py
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TasksMax=256
+LimitNOFILE=2048
+
+[Install]
+WantedBy=multi-user.target

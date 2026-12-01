@@ -1,0 +1,11 @@
+{
+  "service": "openai",
+  "service_settings": {
+    "api_key": "<CUSTOMER_NIM_GATEWAY_BEARER_TOKEN>",
+    "model_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+    "url": "",
+    "rate_limit": {
+      "requests_per_minute": 300
+    }
+  }
+}

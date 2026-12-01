@@ -1,0 +1,26 @@
+[Unit]
+Description=Observe NIM readiness and bounded generation per worker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/nim-operations/nim_generation_monitor.py --config /etc/nim-operations/monitor.json
+# Read-only docker inspect resolves current container IPs. No restart is issued.
+User=root
+StateDirectory=nim-generation-monitor
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=90
+KillMode=control-group
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+# Unknown coverage is useful telemetry and remains a successful service run.
+# Actual readiness/generation failure exits 1 and is visible as a failed unit.
+SuccessExitStatus=2
+

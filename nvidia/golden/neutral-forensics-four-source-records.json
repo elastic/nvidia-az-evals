@@ -1,0 +1,212 @@
+{
+  "tag": "neutral-exact-shared4raw-backing-index-readback",
+  "status": 200,
+  "elapsed_s": 0.052,
+  "data": {
+    "docs": [
+      {
+        "_index": ".ds-logs-endpoint.events.process-public-b7987412fa7e84fd-2026.11.08-000001",
+        "_id": "public-7ec984ddf92983c1",
+        "_version": 1,
+        "_seq_no": 0,
+        "_primary_term": 1,
+        "found": true,
+        "_source": {
+          "@timestamp": "2026-11-08T17:14:29.331Z",
+          "agent": {
+            "id": "public-293d9b9baea8abd6",
+            "type": "endpoint"
+          },
+          "event": {
+            "action": "start",
+            "agent_id_status": "auth_metadata_missing",
+            "category": [
+              "process"
+            ],
+            "dataset": "endpoint.events.process",
+            "id": "public-7ec984ddf92983c1",
+            "ingested": "2026-11-08T17:14:57Z",
+            "kind": "event",
+            "type": [
+              "start"
+            ]
+          },
+          "host": {
+            "id": "public-23f90ac9273e276c",
+            "name": "ws-7c91a2.corp.internal"
+          },
+          "process": {
+            "command_line": "powershell.exe -File C:\\ProgramData\\stage.ps1",
+            "entity_id": "public-407104bf51263e8e",
+            "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "name": "powershell.exe",
+            "parent": {
+              "name": "winword.exe",
+              "pid": 4100
+            },
+            "pid": 4242
+          },
+          "user": {
+            "id": "public-e8acc0df12095544",
+            "name": "morgan"
+          }
+        }
+      },
+      {
+        "_index": ".ds-logs-endpoint.events.network-public-b7987412fa7e84fd-2026.11.08-000001",
+        "_id": "public-fd171727e09386a6",
+        "_version": 1,
+        "_seq_no": 0,
+        "_primary_term": 1,
+        "found": true,
+        "_source": {
+          "@timestamp": "2026-11-08T17:14:30.331Z",
+          "agent": {
+            "id": "public-293d9b9baea8abd6",
+            "type": "endpoint"
+          },
+          "destination": {
+            "ip": "198.51.100.42",
+            "port": 443
+          },
+          "event": {
+            "action": "connection_attempted",
+            "agent_id_status": "auth_metadata_missing",
+            "category": [
+              "network"
+            ],
+            "dataset": "endpoint.events.network",
+            "id": "public-fd171727e09386a6",
+            "ingested": "2026-11-08T17:14:57Z",
+            "kind": "event",
+            "type": [
+              "change"
+            ]
+          },
+          "host": {
+            "id": "public-23f90ac9273e276c",
+            "name": "ws-7c91a2.corp.internal"
+          },
+          "process": {
+            "command_line": "powershell.exe -File C:\\ProgramData\\stage.ps1",
+            "entity_id": "public-407104bf51263e8e",
+            "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "name": "powershell.exe",
+            "parent": {
+              "name": "winword.exe",
+              "pid": 4100
+            },
+            "pid": 4242
+          },
+          "user": {
+            "id": "public-e8acc0df12095544",
+            "name": "morgan"
+          }
+        }
+      },
+      {
+        "_index": ".ds-logs-endpoint.events.file-public-b7987412fa7e84fd-2026.11.08-000001",
+        "_id": "public-e55cc57cb02891ce",
+        "_version": 1,
+        "_seq_no": 0,
+        "_primary_term": 1,
+        "found": true,
+        "_source": {
+          "@timestamp": "2026-11-08T17:14:31.331Z",
+          "agent": {
+            "id": "public-293d9b9baea8abd6",
+            "type": "endpoint"
+          },
+          "event": {
+            "action": "creation",
+            "agent_id_status": "auth_metadata_missing",
+            "category": [
+              "file"
+            ],
+            "dataset": "endpoint.events.file",
+            "id": "public-e55cc57cb02891ce",
+            "ingested": "2026-11-08T17:14:57Z",
+            "kind": "event",
+            "type": [
+              "change"
+            ]
+          },
+          "file": {
+            "path": "C:\\ProgramData\\stage.ps1"
+          },
+          "host": {
+            "id": "public-23f90ac9273e276c",
+            "name": "ws-7c91a2.corp.internal"
+          },
+          "process": {
+            "command_line": "powershell.exe -File C:\\ProgramData\\stage.ps1",
+            "entity_id": "public-407104bf51263e8e",
+            "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "name": "powershell.exe",
+            "parent": {
+              "name": "winword.exe",
+              "pid": 4100
+            },
+            "pid": 4242
+          },
+          "user": {
+            "id": "public-e8acc0df12095544",
+            "name": "morgan"
+          }
+        }
+      },
+      {
+        "_index": ".ds-logs-endpoint.events.registry-public-b7987412fa7e84fd-2026.11.08-000001",
+        "_id": "public-39120b2a3c451365",
+        "_version": 1,
+        "_seq_no": 0,
+        "_primary_term": 1,
+        "found": true,
+        "_source": {
+          "@timestamp": "2026-11-08T17:14:32.331Z",
+          "agent": {
+            "id": "public-293d9b9baea8abd6",
+            "type": "endpoint"
+          },
+          "event": {
+            "action": "modification",
+            "agent_id_status": "auth_metadata_missing",
+            "category": [
+              "registry"
+            ],
+            "dataset": "endpoint.events.registry",
+            "id": "public-39120b2a3c451365",
+            "ingested": "2026-11-08T17:14:58Z",
+            "kind": "event",
+            "type": [
+              "change"
+            ]
+          },
+          "host": {
+            "id": "public-23f90ac9273e276c",
+            "name": "ws-7c91a2.corp.internal"
+          },
+          "process": {
+            "command_line": "powershell.exe -File C:\\ProgramData\\stage.ps1",
+            "entity_id": "public-407104bf51263e8e",
+            "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "name": "powershell.exe",
+            "parent": {
+              "name": "winword.exe",
+              "pid": 4100
+            },
+            "pid": 4242
+          },
+          "registry": {
+            "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\RuntimeService",
+            "value": "powershell.exe -File C:\\ProgramData\\stage.ps1"
+          },
+          "user": {
+            "id": "public-e8acc0df12095544",
+            "name": "morgan"
+          }
+        }
+      }
+    ]
+  }
+}

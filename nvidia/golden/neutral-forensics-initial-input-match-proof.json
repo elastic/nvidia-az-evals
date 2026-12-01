@@ -1,0 +1,38 @@
+{
+  "same_shared_actual_four_source_records": true,
+  "source_readback": {
+    "path": "[private-source-path]",
+    "sha256": "9110de997bded891d0cdcea768d93eaf5e13dd4d15e7f4556fb5069ad44ce2b1"
+  },
+  "same_neutral_AD_semantics": true,
+  "same_classification_input": "inconclusive",
+  "same_manual_autonomy": true,
+  "actual_native_prompt_equal_after_only_actual_ID_mapping": true,
+  "actual_native_schema_equal": true,
+  "actual_configuration_overrides_equal": true,
+  "frontier_ID_map": {
+    "b087499f5fc10a31749c2ef5acfa4a39c8f9f94d614fa6f0772b49f746b33955": "{AD_ID}",
+    "326a83480303466d6f83ae3c2d23fcd5131f64725ac65e040be084503e237fb0": "{ALERT_PROCESS}",
+    "684096203da1576f83ca43b733a89a3163944e67d9732af9b5952f4e42c936f2": "{ALERT_FILE}"
+  },
+  "NIM_ID_map": {
+    "6f47faae6f260655a9511b4e28459586d2f3242d66b4f02ea313b944f163030e": "{AD_ID}",
+    "70321f964ac5c03cdf9bff5909de3be9effb4cf2f907a699ae5bfa3d970995d3": "{ALERT_FILE}",
+    "15fe5c0dfec40168b353b7bdb95df6277b0dbae1685997f78ba4057645ed33a7": "{ALERT_PROCESS}"
+  },
+  "mapped_prompt_diff": {
+    "path": "[private-source-path]",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native_model_input_sources": [
+    {
+      "path": "[private-source-path]",
+      "sha256": "6a858279949900ad40b13642dc97ace4e362ee73011b084c7a6af6fe9d546238"
+    },
+    {
+      "path": "[private-source-path]",
+      "sha256": "ff23a949cf0f00c343d92b7cec2235c16f2a1acea5ffca8732c8de8c541ec8f8"
+    }
+  ],
+  "scope": "Same4 actual raw records and neutral native prompt after per-space AD/native-alert ID mapping. Source/output-driven tool choices, provider settings and execution-time context can differ. Not a production accuracy/SLA denominator."
+}

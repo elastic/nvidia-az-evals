@@ -1,0 +1,83 @@
+{
+  "schema": "official-vendor-logo-provenance/v1",
+  "logos": [
+    {
+      "file": "elastic-official.svg",
+      "sha256": "ca0b52dedd8fd3a5f9658d52c925e10498fb6d99b038c74b80724b67ab674df9",
+      "bytes": 6292,
+      "source_url": "",
+      "guidelines_url": "https://www.elastic.co/legal/trademarks",
+      "retrieved_at_utc": "2026-11-08T18:32:59.275402+00:00",
+      "acquisition": "Official inline navigation SVG. Official light-theme CSS fills resolved into the standalone SVG; every vector path and official color preserved.",
+      "svg_attributes": {
+        "width": "117",
+        "height": "40",
+        "viewBox": "0 0 117 40",
+        "fill": "none",
+        "aria-labelledby": "elastic-logo-title"
+      },
+      "discovered_on": "https://www.elastic.co/",
+      "source_svg_file": "elastic-official-nav-css-dependent.svg",
+      "source_svg_sha256": "030536de9f5b2bf53d44b6a039025b9681003a3cbe247b31ccce8f1699341dee",
+      "official_CSS_source": "https://www.elastic.co/_next/static/css/12cfad9cd7f1f3b3.css",
+      "official_colors": {
+        "white": "#fff",
+        "logo-yellow": "#fec514",
+        "logo-teal": "#02bcb7",
+        "logo-pink": "#f04e98",
+        "logo-sky": "#45a8ff",
+        "logo-green": "#9adc30",
+        "logo-blue": "#0b64dd",
+        "ink-dark": "#1c1e23"
+      },
+      "official_CSS_sources": [
+        {
+          "url": "",
+          "sha256": "8583cd3c129c5a0abe494e413783a1684eeee347e1d565b208990a3c87e058f5"
+        },
+        {
+          "url": "",
+          "sha256": "330d0280ffd1c8dd36da7b53e87a8b18e530dd77c004957ab0653253b16b5b62"
+        },
+        {
+          "url": "",
+          "sha256": "95edb9da1099c90d7e012678ca8f034f21874bc7ef1bbc9b3d0d424cb6f746d4"
+        },
+        {
+          "url": "",
+          "sha256": "8d491b9343c4622313561153447d070ef61345326dcaf963203804cc67adc328"
+        }
+      ]
+    },
+    {
+      "file": "nvidia-official.svg",
+      "sha256": "4325ea0c4078941bce84b2b1c6f045c3daf36de44cfc4c89ac5c49186f4874e8",
+      "bytes": 2783,
+      "source_url": "",
+      "guidelines_url": "https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/",
+      "retrieved_at_utc": "2026-11-08T16:27:20.425874+00:00",
+      "acquisition": "Exact horizontal SVG linked by official brand page; no vector paths recreated or modified.",
+      "svg_attributes": {
+        "id": "Layer_1",
+        "viewBox": "0 0 2560 1440"
+      },
+      "presentation_file": "nvidia-report.svg",
+      "presentation_sha256": "f5486b5a8835e33c769a6bb1d827c81cf56b91ed7fa87257ae1c72b1c3e83861",
+      "presentation_bytes": 2869,
+      "rendering": "Presentation viewBox fitted to exact vector-art bounds; original SVG retained unchanged. Paths, colors and proportions preserved; surrounding clear space supplied by layout.",
+      "artwork_bounds": {
+        "x": 215.39071655273438,
+        "y": 523.541015625,
+        "width": 2069.117431640625,
+        "height": 392.91790771484375
+      }
+    }
+  ],
+  "usage": "Official artwork identifies the tested products without vendor endorsement. Both logos are presented on white with balanced optical sizes, natural proportions and clear spacing. Elastic uses official light-theme colors. NVIDIA presentation removes only its oversized empty canvas; its vector artwork is unchanged.",
+  "trademark_notice": "Elastic is a trademark of elasticsearch B.V. NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation.",
+  "offline": "Self-contained official Elastic artwork and the fitted NVIDIA presentation SVG are embedded as data URIs; no external asset request is made. Original source assets are retained in the bundle.",
+  "acquisition_history": [
+    "The exact inline navigation SVG was initially preserved, but its paths depended on external homepage CSS and therefore did not render offline. It is retained as elastic-official-nav-css-dependent.svg and is not used in the report. The self-contained official footer asset supersedes it.",
+    "2026-11-08 logo correction: official navigation artwork made self-contained with official light-theme fills; supersedes the dark footer badge. NVIDIA empty canvas fitted without changing vector paths."
+  ]
+}

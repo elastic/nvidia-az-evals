@@ -1,0 +1,30 @@
+{
+  "schema": "customer-nim-setup-source/v1",
+  "status": "EXTRACTED_BASELINE_WITH_PORTABLE_UNLAUNCHED_COMPOSE",
+  "reference_hardware": {
+    "platform": "DGXB200",
+    "gpu_count": 8,
+    "gpu_model": "NVIDIA B200",
+    "nvidia_driver": "580.178.04",
+    "docker_version": "29.2.1"
+  },
+  "model_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "observed_local_checkpoint_max_position_embeddings": 262144,
+  "configured_context_tokens": 1048576,
+  "historical_full_checkpoint_git_revision": null,
+  "checkpoint_note": "Historical extraction did not preserve a full weight-file or repository-revision manifest. Pin and record the customer download commit; model ID alone is not bit-identical checkpoint proof.",
+  "nim_image": "nvcr.io/nim/nvidia/model-free-nim@sha256:519c90a2460665bf6e9519340754e36a01a135708d61eefcff1e71eb4fcdc7a5",
+  "etcd_image": "quay.io/coreos/etcd@sha256:758d909e35dc0fd7327ddbacb30f12291a7dad7ca097f3d647700b482ce0d23e",
+  "source": "outputs/nim-client-config/deployment.json",
+  "source_sha256": "1128996e9ea37077ceaa8a04a34958ce185e6b2bfece13f61f1ef5767fcabe77",
+  "intentional_adaptations": [
+    "Loopback-only published frontend instead of all host interfaces",
+    "Portable model root via .env",
+    "Service DNS alias nim3-etcd retained",
+    "Customer-owned NGC/gateway/tunnel secrets supplied externally",
+    "Gateway service combines final reviewed gzip drop-in into base unit",
+    "Fixed baseline container names and bridge network name retained so replica monitor resolves both workers"
+  ],
+  "launch_contract": "Worker entrypoint and command both /opt/nim/start_server.sh match captured running Docker config. Treat this as pinned-image-specific; startup acceptance gates are required.",
+  "gateway_source_sha256": "b65c675bf348b5fdfe2d5ce06e0ccb5b7aea54ef4ac4581b972077d7ebd45399"
+}

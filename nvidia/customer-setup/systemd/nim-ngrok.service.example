@@ -1,0 +1,21 @@
+[Unit]
+Description=Customer-owned NIM HTTPS tunnel (development transport)
+Wants=network-online.target nim-profile-gateway.service
+After=network-online.target nim-profile-gateway.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+# Set a dedicated local account and executable path for your installation.
+# Grant that account its own mode0700 directory and mode0600 config; never use James's account/domain.
+Type=simple
+User=REPLACE_WITH_CUSTOMER_TUNNEL_USER
+ExecStart=/usr/local/bin/ngrok http http://127.0.0.1:18080 --url=https://REPLACE_WITH_CUSTOMER_ASSIGNED_DOMAIN --config=/var/lib/nim-ngrok/ngrok.yml --inspect=false --log=stdout --log-format=json
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

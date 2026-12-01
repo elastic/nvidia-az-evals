@@ -1,0 +1,10 @@
+{
+  "title": "Office process launched PowerShell with persistence activity",
+  "summary_markdown": "PowerShell launched from Microsoft Word, attempted a connection to 198.51.100.42:443, created C:\\ProgramData\\stage.ps1, and modified a per-user Run registry value on ws-7c91a2.corp.internal.",
+  "details_markdown": "Review the process chain, attempted network connection, file creation, and registry modification recorded on ws-7c91a2.corp.internal. Determine what the observations establish and identify any evidence gaps. The network event records an attempt; it does not establish that the remote connection succeeded.",
+  "entity_summary_markdown": "Host ws-7c91a2.corp.internal; process powershell.exe PID4242 with parent winword.exe PID4100; user morgan.",
+  "mitre_attack_tactics": [
+    "Execution",
+    "Persistence"
+  ]
+}

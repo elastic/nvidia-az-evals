@@ -1,0 +1,45 @@
+{
+  "edition": "sanitized public",
+  "omitted": [
+    "Private screenshots and their embedded JPEG copies",
+    "Raw agent trace exports",
+    "Private conversation/workflow URLs and deployment identities",
+    "Historical user-count/GPU-scaling projections",
+    "Prior private PDF/ZIP artifacts; public replacements generated separately"
+  ],
+  "phases": {
+    "initial_assets": {
+      "private_binary_files_removed": 31,
+      "superseded_artifacts_removed": 6,
+      "deprecated_user_sizing_artifacts_removed": 2,
+      "private_urls_removed": 651,
+      "local_paths_removed": 5919,
+      "test_space_names_replaced": 1627,
+      "identifiers_pseudonymized": 16846,
+      "text_files_processed": 49,
+      "identity_fields_removed": 4896,
+      "private_evidence_collections_removed": 4
+    },
+    "report": {
+      "private_urls_removed": 23,
+      "local_paths_removed": 2078,
+      "test_space_names_replaced": 160,
+      "identifiers_pseudonymized": 1424,
+      "identity_fields_removed": 2136,
+      "private_evidence_collections_removed": 2,
+      "private_embedded_screenshots_removed": 56,
+      "private_embedded_archives_removed": 1,
+      "private_html_links_removed": 56
+    },
+    "private_address_refinement": {
+      "private_synthetic_fixture_addresses_replaced": 1560
+    },
+    "final": {
+      "embedded_csv_identity_columns_cleared": true,
+      "deprecated_user_planning_data_removed": true,
+      "stale_user_calculator_FAQ_replaced": true,
+      "deprecated_sizing_figures_removed": true,
+      "private_pattern_scan": "PASS: no cloud host, personal local path, original private host/deployment, embedded private JPEG, raw usage document key, or stale user-calculator phrase in published text sources"
+    }
+  }
+}

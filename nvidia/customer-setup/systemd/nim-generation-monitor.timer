@@ -1,0 +1,12 @@
+[Unit]
+Description=Check NIM once per minute after the preceding check finishes
+
+[Timer]
+OnBootSec=120
+OnUnitInactiveSec=60
+AccuracySec=1
+Unit=nim-generation-monitor.service
+
+[Install]
+WantedBy=timers.target
+

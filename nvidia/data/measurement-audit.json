@@ -1,0 +1,241 @@
+{
+  "schema": "nvidia-standalone-evidence-audit/v1",
+  "audited_on": "2026-11-30",
+  "scope": "Read-only audit of retained local evidence; no inference, host or cluster changes. Public projection omits private paths, hosts and raw record identifiers.",
+  "evidence_sources": {
+    "brief": {
+      "basename": "brief-data.json",
+      "sha256": "8dad048fe8a0e6c1394d31ec99b24326d649f554c556acb2551b2b511efa47f0"
+    },
+    "engineering_report_data": {
+      "basename": "report-data.final.json",
+      "sha256": "2282d76acfc4a7076306b511fc62b6aa6e5e5e9863c810ad18e0adc342f17434"
+    }
+  },
+  "deployment": {
+    "node": "8 NVIDIA B200 GPUs",
+    "model": "NVIDIA Nemotron 3 Ultra 550B-A55B NVFP4",
+    "replicas": 2,
+    "gpus_per_replica": 4,
+    "tensor_parallel_size": 4,
+    "expert_parallel": true,
+    "serving": "NIM 3.0 with Dynamo KV-aware routing",
+    "baseline_context_tokens": 1048576,
+    "baseline_max_sequences_per_replica": 24,
+    "all_six_alertzero_workers": "Native worker coverage routed to self-hosted NIM; capacity figures below cover only the synthetic AD generation/persistence/review pipeline, not simultaneous execution of all six workers.",
+    "source": {
+      "basename": "deployment.json",
+      "sha256": "1128996e9ea37077ceaa8a04a34958ce185e6b2bfece13f61f1ef5767fcabe77"
+    }
+  },
+  "synthetic_ad_workload": {
+    "definition": "Native generation from 12 authored synthetic alerts, persistence/readback and parallel factual review of every distinct persisted discovery. Excludes full Investigation lifecycle, analyst gates, notifications and endpoint response actions.",
+    "configuration_scope": "Temporary candidate-json/native qualification configurations, subsequently rolled back; different reasoning/JSON settings from restored original baseline.",
+    "interpretation": "Observed finite-run throughput; these are achieved completion rates, not a saturation ceiling, quality-qualified production capacity, or SLA. Pipeline admission cap is not model-request concurrency: review fan-out produced observed request peaks of 15 and 20.",
+    "profiles": [
+      {
+        "pipeline_admission_cap": 5,
+        "completed_pipelines": 20,
+        "completed_pipelines_per_hour": 126.60717410160854,
+        "mean_latency_seconds_all_20_completed": 128.20489996671677,
+        "p95_latency_seconds": 136.7149999141693,
+        "finite_run_wall_seconds": 568.6881530284882,
+        "actual_model_rpc_count": 258,
+        "actual_rpc_mean_per_pipeline": 12.9,
+        "observed_peak_simultaneous_model_requests": 15,
+        "model_requests_per_minute": 27.220542431845836,
+        "output_tokens_per_full_runner_second": 720.6462765533822,
+        "input_tokens": 2561528,
+        "output_tokens_including_reasoning": 409823,
+        "cached_input_tokens_subset": 823680,
+        "cached_input_fraction": 0.32155807002695264,
+        "mean_input_tokens_per_model_call": 9928.403100775195,
+        "independent_core_protocol_pass_pipelines": 15,
+        "historical_quality_gate": "failed; candidate rolled back",
+        "call_level_token_source": {
+          "basename": "gateway-ultra8-full-c005-v3-reasoning-counts.json",
+          "sha256": "264e4fa7bc68242f7f6663570fea7e56afcd56f59358a2ffc303041dfe8bdc8b"
+        },
+        "max_input_tokens_per_call": 16637
+      },
+      {
+        "pipeline_admission_cap": 10,
+        "completed_pipelines": 20,
+        "completed_pipelines_per_hour": 159.33899135947632,
+        "mean_latency_seconds_all_20_completed": 203.64279996156694,
+        "p95_latency_seconds": 254.03200006484985,
+        "finite_run_wall_seconds": 451.86679911613464,
+        "actual_model_rpc_count": 265,
+        "actual_rpc_mean_per_pipeline": 13.25,
+        "observed_peak_simultaneous_model_requests": 20,
+        "model_requests_per_minute": 35.18736059188436,
+        "output_tokens_per_full_runner_second": 913.4860113807845,
+        "input_tokens": 2632770,
+        "output_tokens_including_reasoning": 412774,
+        "cached_input_tokens_subset": 848640,
+        "cached_input_fraction": 0.3223373101334336,
+        "mean_input_tokens_per_model_call": 9934.981132075472,
+        "independent_core_protocol_pass_pipelines": 17,
+        "historical_quality_gate": "failed; candidate rolled back",
+        "call_level_token_source": {
+          "basename": "gateway-ultra8-full-c010-v3-reasoning-counts.json",
+          "sha256": "3f59f59d8f3bc206b76188ed343ebe5179ebf47c25cf64a21a493c5054803837"
+        },
+        "max_input_tokens_per_call": 14211
+      }
+    ],
+    "combined": {
+      "completed_pipelines": 40,
+      "model_calls": 523,
+      "input_tokens": 5194298,
+      "output_tokens_including_reasoning": 822597,
+      "cached_input_tokens_subset": 1672320,
+      "mean_model_calls_per_pipeline": 13.075,
+      "mean_input_tokens_per_pipeline": 129857.45,
+      "mean_output_tokens_per_pipeline": 20564.925,
+      "mean_input_tokens_per_model_call": 9931.736137667303,
+      "cached_input_fraction": 0.32195303388446334
+    },
+    "gpu_utilization_interpretation": "NVML GPU busy measures sampled time with GPU activity; it does not establish SM occupancy, compute saturation, or spare throughput. Throughput rose from cap 5 to cap 10, but no higher-cap sustained capacity or saturation test was established for this workload."
+  },
+  "context_audit": {
+    "largest_input_tokens_in_audited_retained_nim_call_evidence": 64541,
+    "corresponding_completion_tokens": 8167,
+    "corresponding_total_tokens": 72708,
+    "largest_record_scope": "Broader partial four-GPU diagnostic; not a successful capacity qualification or a 256K replay.",
+    "largest_record_source": {
+      "basename": "gateway-full4-near96-partial-b07-v1-reasoning-counts.json",
+      "sha256": "8b41dedea943cde98461eca28c61cd58a6becc562408212a741c2cd947980d3f"
+    },
+    "native_worker_ledger_scope": {
+      "json_files_parsed": 8782,
+      "distinct_nim_usage_documents_after_deduplication": 316,
+      "deduplication": "By retained token-usage index/document identity; duplicate snapshots counted once.",
+      "by_feature": {
+        "alertzero_hunt_sweep": {
+          "distinct_logged_usage_documents": 8,
+          "largest_input_tokens_per_call": 27500,
+          "source": {
+            "basename": "ownspace-token-reconciliation-window.json",
+            "sha256": "444d395507536c259cd2db03e21faabf97aa54742e4fbf4269e57c05c25593f7"
+          }
+        },
+        "alertzero_fp_tp_analysis": {
+          "distinct_logged_usage_documents": 9,
+          "largest_input_tokens_per_call": 13724,
+          "source": {
+            "basename": "stage-feature-token-ledger.json",
+            "sha256": "44428734f0f3be16f96862f980a11759411e083b85bb316ff130f4f67f7c197e"
+          }
+        },
+        "agentic_investigations_summary": {
+          "distinct_logged_usage_documents": 47,
+          "largest_input_tokens_per_call": 1569,
+          "source": {
+            "basename": "own-space-token-ledger-after-drain.json",
+            "sha256": "8d23db368b36a2132a9f0427f25168cadb5421e4483e246ce5153891c2c4448a"
+          }
+        },
+        "alertzero_ad_generation": {
+          "distinct_logged_usage_documents": 8,
+          "largest_input_tokens_per_call": 53776,
+          "source": {
+            "basename": "stage-feature-token-ledger.json",
+            "sha256": "44428734f0f3be16f96862f980a11759411e083b85bb316ff130f4f67f7c197e"
+          }
+        },
+        "alertzero_alert_triage": {
+          "distinct_logged_usage_documents": 25,
+          "largest_input_tokens_per_call": 16930,
+          "source": {
+            "basename": "ownspace-token-reconciliation-window.json",
+            "sha256": "444d395507536c259cd2db03e21faabf97aa54742e4fbf4269e57c05c25593f7"
+          }
+        },
+        "alertzero_rule_tuning_review": {
+          "distinct_logged_usage_documents": 114,
+          "largest_input_tokens_per_call": 44019,
+          "source": {
+            "basename": "ownspace-token-reconciliation-window.json",
+            "sha256": "444d395507536c259cd2db03e21faabf97aa54742e4fbf4269e57c05c25593f7"
+          }
+        },
+        "alertzero_detection_coverage": {
+          "distinct_logged_usage_documents": 10,
+          "largest_input_tokens_per_call": 21241,
+          "source": {
+            "basename": "ownspace-token-reconciliation-window.json",
+            "sha256": "444d395507536c259cd2db03e21faabf97aa54742e4fbf4269e57c05c25593f7"
+          }
+        },
+        "alertzero_endpoint_analysis": {
+          "distinct_logged_usage_documents": 95,
+          "largest_input_tokens_per_call": 43323,
+          "source": {
+            "basename": "own-space-token-ledger-after-drain.json",
+            "sha256": "8d23db368b36a2132a9f0427f25168cadb5421e4483e246ce5153891c2c4448a"
+          }
+        }
+      }
+    },
+    "neutral_forensics_trace": {
+      "chat_spans_with_input_usage": 39,
+      "mean_input_tokens_per_call": 25832.615384615383,
+      "max_input_tokens_per_call": 43323,
+      "source": {
+        "basename": "nim-neutral-forensics-trace.json",
+        "sha256": "629a2ccecf01ddec65372baf4e6c70d4d69ff938759f9d4bd4b26f269327f2b0"
+      }
+    },
+    "conclusion_256k": "All audited retained NIM call-level prompts were below 256K; largest was 64,541 input tokens. This supports testing a 262,144-token configuration. It does not validate that configuration: prompt plus generation allowance, chat history and tool results must fit within its total context, and quality/functional/load replay on the proposed exact configuration is still required. No serving configuration was changed by this audit.",
+    "coverage_limits": [
+      "Maximum is for audited retained logs, not a contractual limit on future customer prompts.",
+      "Token-usage documents do not expose failed or unlogged attempts; absent records do not prove absence of a larger call.",
+      "Native feature-window token records cannot always be causally assigned to one workflow run; maxima are scope-wide observations.",
+      "Other model frontier records are excluded from the NIM maximum.",
+      "The benchmark pipeline cap and external reference-concurrency figures are different quantities."
+    ]
+  },
+  "externally_supplied_nvidia_benchmark": {
+    "status": "NVIDIA-supplied figures in user-provided review; not reproduced and no retained AIPerf result artifact found in local evidence.",
+    "hardware": "Same 8-B200 node, according to NVIDIA review",
+    "configured_context_tokens": 262144,
+    "concurrent_requests": 94,
+    "aggregate_output_tokens_per_second": 8125,
+    "arithmetic_output_tokens_per_second_per_gpu": 1015.625,
+    "ttft_p50_milliseconds": 745,
+    "inter_token_latency_p50_milliseconds": 9.6,
+    "reported_tokens_per_second_per_stream": 104,
+    "reference_concurrency_at_1m_context": 46,
+    "one_m_context_throughput": "Not available; omit numeric throughput.",
+    "missing_reproduction_details": [
+      "AIPerf command/version and report artifact",
+      "Input/output length distribution",
+      "Exact serving flags/model revision",
+      "Warm-up/cache state and benchmark duration",
+      "Success/error/timeout rates",
+      "Definition of per-stream rate and concurrency sampling"
+    ],
+    "use_policy": "Separate vendor-reported raw serving section only. Do not derive a percent-node-utilized, AD speedup, users per node or AD pipeline capacity from these figures. Reference concurrency is not a measured production limit."
+  },
+  "recommendation_changes": {
+    "adopt": [
+      "Use two TP4 Ultra replicas on one 8-B200 node as the documented reference topology.",
+      "Size discussion in AD pipelines per hour or actual model-request concurrency, with workload and quality scope visible.",
+      "Remove users-per-node and cross-GPU-count linear scaling recommendations from current customer guidance.",
+      "Do not extrapolate B200 performance to H100/H200.",
+      "Use reference configuration, not NVIDIA-Certified or implied certification.",
+      "Label candidate load-test numbers synthetic AD workload, measured throughput and disclose rollback/quality gates.",
+      "Separate NVIDIA-supplied AIPerf serving evidence from retained AD pipeline measurements."
+    ],
+    "correct_nvidia_wording": [
+      "C10 had 10 pipelines admitted concurrently but up to 20 observed model requests in flight; C5 peak was 15.",
+      "No demonstrated saturation ceiling; do not claim never saturated or quantify spare node fraction.",
+      "Do not call a 256K configuration validated before exact-config replay."
+    ],
+    "primary_hardware_reference": {
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf#page=46",
+      "finding": "NVIDIA documents native FP4 math on Blackwell and W4A16 on Hopper (NVFP4 weights/BF16 activations). Native FP4 benefits and measured B200 results cannot be directly transferred to Hopper."
+    }
+  }
+}

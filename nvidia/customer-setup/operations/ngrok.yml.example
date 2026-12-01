@@ -1,0 +1,3 @@
+version: "3"
+agent:
+  authtoken: "REPLACE_WITH_CUSTOMER_NGROK_AUTHTOKEN"

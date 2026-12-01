@@ -1,0 +1,17 @@
+[Unit]
+Description=End-to-end Elasticsearch NIM generation canary
+Wants=network-online.target
+After=network-online.target nim-ngrok.service
+ConditionPathExists=/etc/nim-operations/elastic-canary.json
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /opt/nim-operations/elastic_inference_canary.py --config /etc/nim-operations/elastic-canary.json
+TimeoutStartSec=45
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nim-operations
+PrivateTmp=true

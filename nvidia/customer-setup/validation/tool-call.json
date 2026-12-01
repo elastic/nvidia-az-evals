@@ -1,0 +1,42 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Call record_probe with status READY. This is a harmless protocol check."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "record_probe",
+        "description": "Return a local validation marker; no action is performed.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "READY"
+              ]
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "record_probe"
+    }
+  },
+  "parallel_tool_calls": false,
+  "max_tokens": 2048,
+  "stream": false
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "nvidia-standalone-public-publication/v1",
+  "edition": "sanitized public",
+  "prepared_date": "2026-11-30",
+  "report_url": "https://nvidia-az.secpms.co/",
+  "repository": "https://github.com/elastic/nvidia-az-evals",
+  "source_repository": "elastic/agentic-soc-eval-results",
+  "source_commit": "ad84111f6fbe72b2a36a265916244b824e849d35",
+  "scope": "Standalone NVIDIA report with NVIDIA technical-review revisions, measured-workload planner and sanitized public replacement downloads. Original site remains unchanged.",
+  "privacy": "Private product captures, raw traces, cluster links, environment identities and local provenance paths omitted. See the sanitization audit.",
+  "offline": "Extract the HTML ZIP and open nvidia-az-report/index.html. Report data is bundled locally; no inference, cluster credentials or live telemetry connections.",
+  "artifacts": {
+    "FILE-MANIFEST.json": {
+      "bytes": 11709,
+      "sha256": "f62e0db3c551ea6201cb4a6168c8cf225df8a7762160e6eb5fabc5fc90ec32b6"
+    },
+    "alertzero-customer-brief.pdf": {
+      "bytes": 171177,
+      "sha256": "6dccf5d08611f969a6e6156cc2ba04916580df0b5df296fb6cd258bc58407446"
+    },
+    "alertzero-customer-setup.zip": {
+      "bytes": 43451,
+      "sha256": "740ae8e76b35db0d68e7ed7ec7bd2187571b4cb70fde77125d56a702953b8501"
+    },
+    "alertzero-customer-brief-html.zip": {
+      "bytes": 5937141,
+      "sha256": "e6c18f8e6cea6b3a759758b3e569198bd901e57c991e81461e92d9168eb8f4d8"
+    }
+  },
+  "bundle_files": 84
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Elastic-to-NIM inference every five minutes
+
+[Timer]
+OnBootSec=15min
+OnUnitInactiveSec=5min
+AccuracySec=10s
+Unit=nim-elastic-canary.service
+
+[Install]
+WantedBy=timers.target

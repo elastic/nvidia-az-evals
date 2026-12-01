@@ -1,0 +1,26 @@
+{
+  "frontend_url": "http://127.0.0.1:8000",
+  "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "state_directory": "/var/lib/nim-generation-monitor",
+  "pause_generation_file": "/var/lib/nim-generation-monitor/pause-generation",
+  "minimum_generation_interval_seconds": 60,
+  "http_timeout_seconds": 3,
+  "generation_timeout_seconds": 15,
+  "activity_stale_seconds": 300,
+  "workers": [
+    {
+      "name": "nim3-worker-0",
+      "container": "nim3-worker-0",
+      "network": "nemotron-dynamo-net",
+      "metrics_port": 9090,
+      "ready_port": 9090
+    },
+    {
+      "name": "nim3-worker-1",
+      "container": "nim3-worker-1",
+      "network": "nemotron-dynamo-net",
+      "metrics_port": 9090,
+      "ready_port": 9090
+    }
+  ]
+}

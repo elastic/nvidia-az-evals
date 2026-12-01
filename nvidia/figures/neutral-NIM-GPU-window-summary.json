@@ -1,0 +1,48 @@
+{
+  "schema": "neutral-NIM-model-window-GPU-observations/v1",
+  "model_window_start_utc": "2026-11-08T17:29:57.209000+00:00",
+  "model_window_end_utc": "2026-11-08T17:32:01.167000+00:00",
+  "model_duration_s": 123.958,
+  "interval_s": 2,
+  "host_clock_offset_seconds": -28800.0,
+  "clock_probe": {
+    "host_utc": "2026-11-08T17:18:25.556561+00:00",
+    "host_local": "2026-11-08T09:18:25.556572-08:00",
+    "scope": "read-only all8GPU query,2s interval,1200s bound"
+  },
+  "capture_card_samples": 4800,
+  "model_card_samples": 496,
+  "model_complete_cycles": 62,
+  "maximum_main_cycle_gap_s": 2.027,
+  "observed_main_host_mean_busy_percent": 41.671370967741936,
+  "observed_main_replica_mean_busy_percent": {
+    "GPUs0-3": 18.879032258064516,
+    "GPUs4-7": 64.46370967741936
+  },
+  "observed_main_mean_allocated_GiB_per_card": 163.595458984375,
+  "frontier_GPU_telemetry": "Not exposed; not zero or inferred.",
+  "scope": "One native NIM Forensics ai.agent step, not stress-test capacity, whole-agent lifecycle or model HTTP service time. Source timestamps converted using explicit same-capture hostclock UTC−08 probe.",
+  "source_csv": {
+    "path": "work/coverage-v5/neutral-NIM/gpu-while-native-Forensics.csv",
+    "sha256": "2d98d6a2701fdeff4c678c1e87ed523d9fd7049e786090bb9372820971a06ee8",
+    "bytes": 274228
+  },
+  "normalized_csv": {
+    "path": "work/report/v5-frontier-reviewed/figures/neutral-NIM-GPU-observations.csv",
+    "sha256": "66132ae54bebaaa084c5b16c58f2eeb45450bef8e0516c0bfe6b6d3f1ddbdf82",
+    "bytes": 348406
+  },
+  "figures": [
+    {
+      "path": "work/report/v5-frontier-reviewed/figures/neutral-NIM-GPU-window.png",
+      "sha256": "0f6fd1e28d6ad24d5777e76cddfa284ca6d950487ecb32c5236ac5c52b6fd648",
+      "bytes": 215288
+    },
+    {
+      "path": "work/report/v5-frontier-reviewed/figures/neutral-NIM-GPU-window.svg",
+      "sha256": "005d9e1d9bc581f781af72837b1f743e2eb3773ee67b0443bb82b085a9d78e6a",
+      "bytes": 202899
+    }
+  ],
+  "plotting_library_version": "3.11.2"
+}

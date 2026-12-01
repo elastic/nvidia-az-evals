@@ -1,0 +1,11 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with exactly READY."
+    }
+  ],
+  "max_tokens": 2048,
+  "stream": true
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "public-customer-setup-kit/v1",
+  "edition": "sanitized public",
+  "qualification": "Extracted restored baseline; portable kit checked offline, not clean-host deployed.",
+  "files": {
+    ".env.example": {
+      "bytes": 246,
+      "sha256": "c05a32e9ba607b370d4a8dda52e772021106d35dc0987800aa7c892ee62f14d0"
+    },
+    ".gitignore": {
+      "bytes": 26,
+      "sha256": "c011bf692b5ef3eb5c675694441c451022796534eaa828e37f3d9078a2a2c4b7"
+    },
+    "README.md": {
+      "bytes": 18733,
+      "sha256": "6614aa0c7316fbac5c8d98ed6dcfa5887c42832ee8d6d6a111e56b7a7014568a"
+    },
+    "SOURCE-MANIFEST.json": {
+      "bytes": 1836,
+      "sha256": "52720118f814c67bb1428afc3a685112da7e896252d7cf4a29133fe3d4b9721a"
+    },
+    "compose.yaml": {
+      "bytes": 3343,
+      "sha256": "03841ae28edd4a02668193db18747b4c302b844ee79679a24806bd7a197542de"
+    },
+    "elastic/README.md": {
+      "bytes": 951,
+      "sha256": "11d7ab0c60d72dda14d108717b3707cdd3a0fb7e168bdbbbf0cb6ff21b3747aa"
+    },
+    "elastic/inference-endpoint.example.json": {
+      "bytes": 249,
+      "sha256": "ecd6ff1525eb1435b4e90068f30ffd51376268f5b09ad28dc3776dc8564bffd2"
+    },
+    "elastic/per-space-routing.expected.json": {
+      "bytes": 1217,
+      "sha256": "56025eaedc021e540d6615c7cc57b5ddea4e796427d7e48b91a06d63491666f8"
+    },
+    "elastic/six-worker-checklist.md": {
+      "bytes": 3172,
+      "sha256": "ced33e484835ea7109ea63f8346510fff2942c1b00aeae9fd6bcf82fb0b3003d"
+    },
+    "elastic/streaming-smoke-test.json": {
+      "bytes": 214,
+      "sha256": "5b0cc7ed82437c62eedff0f5f07757e53dfd4dff835fd02e4b80c4dfefbab817"
+    },
+    "env/frontend.env": {
+      "bytes": 587,
+      "sha256": "2b3546c60d866caa26bc7c81b7cd56b826da8e062f0311dd4bbf091a99cc2c0f"
+    },
+    "env/worker0.env": {
+      "bytes": 1111,
+      "sha256": "c51940a4a7470cc8e38747d3cc95f0921b6a936da8ad48bdadd447ea32b92b4a"
+    },
+    "env/worker1.env": {
+      "bytes": 1111,
+      "sha256": "c51940a4a7470cc8e38747d3cc95f0921b6a936da8ad48bdadd447ea32b92b4a"
+    },
+    "fingerprint_model.py": {
+      "bytes": 1882,
+      "sha256": "ec04af15023fc0185a17662fdddaf452861025fd90e837abe5a1962c543f0d11"
+    },
+    "operations/create_customer_secrets.py": {
+      "bytes": 2004,
+      "sha256": "ee2a0a772a0cfacce69748e2195f6550697b56a994361cac90e5aff6e7ac8bf9"
+    },
+    "operations/elastic-canary.example.json": {
+      "bytes": 270,
+      "sha256": "c2ed5469e573abf9e34ba172d52d64947f5fdbd56c078db0965299f7dae19c81"
+    },
+    "operations/elastic_inference_canary.py": {
+      "bytes": 2846,
+      "sha256": "f001404c6af522a715abe0783656d188ba482b77965017a0c1fbd7b433262de9"
+    },
+    "operations/gateway.env.example": {
+      "bytes": 141,
+      "sha256": "45bffe01e540003083ebb7e41639e1f8ffef1ead12c0205a940dde011c0f91c3"
+    },
+    "operations/monitor.example.json": {
+      "bytes": 750,
+      "sha256": "4f9ca529f065e55a82781db8fe7bc08c7cbd794bf209552136a69652e42ce104"
+    },
+    "operations/ngc.env.example": {
+      "bytes": 142,
+      "sha256": "cfa70095595beb4a3aeb036aee942b0ab25ce5a7c3d32f214b7c76cbb164b33e"
+    },
+    "operations/ngrok.yml.example": {
+      "bytes": 73,
+      "sha256": "7856b1de0edb886f86fbff481c1441947418884a99caa7225b616f9a64151a72"
+    },
+    "operations/nim_generation_monitor.py": {
+      "bytes": 24239,
+      "sha256": "af0cfc1e9cf3f6ae51af2cd9aeefd1afffa94b76eba19ab2732fff115508ca59"
+    },
+    "operations/nim_production_gzip_gateway.py": {
+      "bytes": 26064,
+      "sha256": "b65c675bf348b5fdfe2d5ce06e0ccb5b7aea54ef4ac4581b972077d7ebd45399"
+    },
+    "reference-checkpoint-metadata.json": {
+      "bytes": 620,
+      "sha256": "22072d7ebeccdb2d7b38fe97e9cae5b4717b0d89db0c7e58a1a77ce00191f2ea"
+    },
+    "systemd/nim-elastic-canary.service": {
+      "bytes": 502,
+      "sha256": "38b00ed2531dd7e216f4ad2eb37990768597ba2c4b7fee5f9c63165e1a565596"
+    },
+    "systemd/nim-elastic-canary.timer": {
+      "bytes": 199,
+      "sha256": "6d4db39c38fc65d04f00af7ca493e4420f8b7c6188ac41d60e17e308f9acd435"
+    },
+    "systemd/nim-generation-monitor.service": {
+      "bytes": 837,
+      "sha256": "e46f6fecffd1abe205917c2542fdc0bd5fc1e17268d4e9e85939290c37134001"
+    },
+    "systemd/nim-generation-monitor.timer": {
+      "bytes": 209,
+      "sha256": "7b85d69450b95a06763c432b757624807ff640d7a7352faf0ff44825665dcee9"
+    },
+    "systemd/nim-ngrok.service.example": {
+      "bytes": 788,
+      "sha256": "d09c9687f2dc3bafc262faf9629d1ef742faaea66baaef123c683c9b01dd58d7"
+    },
+    "systemd/nim-profile-gateway.service": {
+      "bytes": 758,
+      "sha256": "afdf002f04aa13c2aa14ebc9ccc69a319ee44cda01e62de0bd3033413580c333"
+    },
+    "validation/README.md": {
+      "bytes": 463,
+      "sha256": "f18b8a84c3113ad98b318a881055ea74536d1a548e37e1456ca7d8b589a381da"
+    },
+    "validation/structured-output.json": {
+      "bytes": 652,
+      "sha256": "2e000aea68d199ee174d8de39fdd5f206b5612972d47d07c2a47129e17c5052b"
+    },
+    "validation/text-stream.json": {
+      "bytes": 204,
+      "sha256": "494725951a3db90a2b488e62321827c53118728aae3803839abb51497c557f74"
+    },
+    "validation/tool-call.json": {
+      "bytes": 917,
+      "sha256": "ea8b60ed27b5d8eff3da5a7ea8b46e24eb5497738e99f7ab9a7d7f3d7e96a01b"
+    }
+  }
+}

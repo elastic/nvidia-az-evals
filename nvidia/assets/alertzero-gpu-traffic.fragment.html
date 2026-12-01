@@ -1,0 +1,281 @@
+<div id="az-gpu-traffic">
+  <div class="az-title">
+    <h3>From AlertZero to the GPUs</h3>
+    <span class="text-small text-muted">Simulated routing · illustrative timing</span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" for="az-deployment">Deployment</label>
+    <select class="form-select" id="az-deployment">
+      <option value="super2">2 GPUs · Super 120B · two TP1 replicas</option>
+      <option value="ultra4">4 GPUs · Ultra 550B · one TP4 replica</option>
+      <option value="ultra8" selected>8 GPUs · Ultra 550B · two TP4 replicas</option>
+    </select>
+  </div>
+  <p class="text-small text-muted az-profile-note" id="az-profile-note">Topology only · illustrative timing does not compare model quality or measured performance.</p>
+  <div class="viz-controls" role="group" aria-label="Traffic">
+    <span class="form-label">Traffic</span>
+    <button class="btn" type="button" data-scenario="single" aria-pressed="true">One call</button>
+    <button class="btn" type="button" data-scenario="concurrent" aria-pressed="false">Overlapping calls</button>
+    <button class="btn" type="button" data-scenario="cache" aria-pressed="false">Shared prompt prefix</button>
+    <button class="btn btn-ghost" type="button" id="az-play">Pause</button>
+  </div>
+  <div class="az-stage">
+    <div class="az-readout tabular-nums">
+      <span>Calls in flight <strong id="az-calls">0</strong></span>
+      <span>GPUs computing <strong id="az-gpus">0 / 8</strong></span>
+      <span class="az-key text-small"><span class="az-dot"></span> Call <span class="az-ring"></span> Streamed tokens</span>
+    </div>
+    <div class="az-scene">
+      <svg id="az-diagram" role="img" aria-label="Animated inference path from Elastic AlertZero through its inference endpoint and secure ingress to a Dynamo router and two four-GPU replicas."></svg>
+    </div>
+    <p id="az-detail" class="az-detail text-small" aria-live="polite">One inference call uses one complete four-GPU model replica.</p>
+  </div>
+</div>
+<style>
+#az-gpu-traffic { color:var(--foreground); }
+#az-gpu-traffic .az-title { display:flex; flex-direction:column; gap:calc(var(--font-size-base)*.25); padding-right:90px; }
+#az-gpu-traffic .viz-controls { margin-top:calc(var(--font-size-base)*1); }
+#az-gpu-traffic .az-profile-note { margin-top:calc(var(--font-size-base)*.5); }
+#az-gpu-traffic .az-readout { display:flex; flex-wrap:wrap; align-items:center; gap:calc(var(--font-size-base)*1.25); margin-top:calc(var(--font-size-base)*1); }
+#az-gpu-traffic strong { font-weight:500; }
+#az-gpu-traffic .az-readout strong { margin-left:calc(var(--font-size-base)*.35); }
+#az-gpu-traffic .az-key { display:flex; align-items:center; gap:calc(var(--font-size-base)*.4); color:var(--muted-foreground); }
+#az-gpu-traffic .az-dot, #az-gpu-traffic .az-ring { display:inline-block; width:9px; height:9px; border-radius:50%; }
+#az-gpu-traffic .az-dot { background:var(--viz-series-1); }
+#az-gpu-traffic .az-ring { border:2px solid var(--viz-series-1); background:transparent; margin-left:calc(var(--font-size-base)*.4); }
+#az-gpu-traffic .az-scene { margin-top:calc(var(--font-size-base)*.75); }
+#az-gpu-traffic #az-diagram { display:block; width:100%; overflow:visible; font:inherit; }
+#az-gpu-traffic #az-diagram text { fill:var(--foreground); font-weight:400; }
+#az-gpu-traffic #az-diagram .az-secondary { fill:var(--muted-foreground); }
+#az-gpu-traffic #az-diagram .az-medium { font-weight:500; }
+#az-gpu-traffic #az-diagram .az-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+#az-gpu-traffic .az-detail { min-height:calc(var(--font-size-base)*2.6); margin-top:calc(var(--font-size-base)*.4); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('az-gpu-traffic');
+  const svg = root.querySelector('#az-diagram');
+  const calls = root.querySelector('#az-calls');
+  const gpuCount = root.querySelector('#az-gpus');
+  const detail = root.querySelector('#az-detail');
+  const play = root.querySelector('#az-play');
+  const deployment = root.querySelector('#az-deployment');
+  const profileNote = root.querySelector('#az-profile-note');
+  const buttons = [...root.querySelectorAll('[data-scenario]')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const profiles = {
+    super2: {gpus:2,replicas:2,tp:1,model:'Super 120B',endpoint:'profile endpoint'},
+    ultra4: {gpus:4,replicas:1,tp:4,model:'Ultra 550B',endpoint:'profile endpoint'},
+    ultra8: {gpus:8,replicas:2,tp:4,model:'Ultra 550B',endpoint:'nim-alertzero'}
+  };
+  const modes = {
+    single: {end:9.2, requests:[{id:1, replica:0, start:.3, begin:2.3, finish:6.4}]},
+    concurrent: {end:10.3, requests:[{id:1, replica:0, start:.3, begin:2.3, finish:6.7}, {id:2, replica:1, start:1.5, begin:3.5, finish:7.9}]},
+    cache: {end:13, requests:[{id:1, replica:0, start:.3, begin:2.3, finish:4.7}, {id:2, replica:0, start:6, begin:8, finish:10.5}]}
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stored = window.openai?.widgetState;
+  const saved = stored?.modelContent || stored || {};
+  const hashProfile = window.location.hash.slice(1);
+  let profile = profiles[hashProfile] ? hashProfile : profiles[saved.profile] ? saved.profile : 'ultra8';
+  let scenario = modes[saved.scenario] ? saved.scenario : 'single';
+  let t = 0, playing = !reduced && !stored?.privateContent?.paused, last = 0, scene = null, previousDetail = '';
+  function requestsFor() {
+    return modes[scenario].requests.map(r=>({...r,replica:profiles[profile].replicas===1?0:r.replica}));
+  }
+  function node(tag, attrs={}, parent=svg, content) {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([key,value]) => el.setAttribute(key,value));
+    if (content !== undefined) el.textContent = content;
+    parent.appendChild(el); return el;
+  }
+  function label(x,y,content,opts={}) { return node('text',{x,y,'text-anchor':opts.anchor||'start',class:opts.class||'',...opts},svg,content); }
+  function box(x,y,w,h,fill='var(--background)',radius=7) {
+    return node('rect',{x,y,width:w,height:h,rx:radius,fill,stroke:'var(--border)','stroke-width':1.2});
+  }
+  function link(points) {
+    return node('path',{d:points.map((p,i)=>(i?'L':'M')+p.join(',')).join(' '),fill:'none',stroke:'color-mix(in srgb,var(--foreground) 50%,var(--background))','stroke-width':1.5,'marker-end':'url(#az-arrow)'});
+  }
+  function build() {
+    const config=profiles[profile];
+    const width = Math.max(280, svg.clientWidth || root.clientWidth);
+    const wide = width >= 620, pad = 12;
+    const topW = wide ? Math.min(170,(width-100)/3) : 112;
+    const topH = wide ? 80 : 56;
+    const centers = wide ? [width/6,width/2,width*5/6] : [68,68,68];
+    const ys = wide ? [16,16,16] : [12,92,172];
+    const router = wide ? {x:width/2-80,y:186,w:160,h:64} : {x:12,y:286,w:112,h:56};
+    const hostY = wide ? 156 : 254;
+    const groupY = wide ? 306 : 396;
+    const groupW = config.replicas===1 ? Math.min(width-pad*2,480) : (width-pad*3)/2;
+    const fourAcross = groupW >= 280;
+    const groupH = config.tp===1 || fourAcross ? 146 : 208;
+    const height = groupY+groupH+12;
+    svg.replaceChildren(); svg.setAttribute('viewBox',`0 0 ${width} ${height}`); svg.setAttribute('height',height);
+    svg.setAttribute('aria-label',`Illustrative ${config.gpus}-GPU ${config.model} deployment with ${config.replicas} model replica${config.replicas===1?'':'s'}, using ${config.tp} GPU${config.tp===1?'':'s'} per replica.`);
+    node('title',{},svg,`${config.model}: ${config.replicas} complete model replica${config.replicas===1?'':'s'} across ${config.gpus} B200 GPUs`);
+    node('desc',{},svg,'Filled numbered circles are inference calls; hollow circles are streamed tokens. All GPUs of a selected replica compute together. Multiple calls can share a replica through batching. Traffic and timing are illustrative, not measured performance or live telemetry.');
+    const defs = node('defs');
+    const marker = node('marker',{id:'az-arrow',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);
+    node('path',{d:'M2 1 L8 5 L2 9',fill:'none',stroke:'color-mix(in srgb,var(--foreground) 50%,var(--background))','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'},marker);
+    // The host boundary is structural, not a measured status surface.
+    box(1,hostY,width-2,height-hostY-2,'color-mix(in srgb,var(--muted) 32%,var(--background))',10);
+    label(wide?14:144,hostY+19,`${wide?'NVIDIA NIM':'NIM'} · ${config.gpus} B200 GPUs`,{class:'text-small az-medium'});
+    const tops = centers.map((cx,i)=>({x:cx-topW/2,y:ys[i],w:topW,h:topH,cx}));
+    const titles = wide ? ['Elastic AlertZero','Inference endpoint','Secure ingress'] : ['AlertZero','Connector','TLS ingress'];
+    const subs = ['AI worker call',config.endpoint,'ngrok + auth gateway'];
+    tops.forEach((b,i)=> {
+      box(b.x,b.y,b.w,b.h);
+      if (wide) {
+        label(b.cx,b.y+34,titles[i],{anchor:'middle',class:'az-medium'});
+        label(b.cx,b.y+57,subs[i],{anchor:'middle',class:'text-small '+(i===1?'az-code':'az-secondary')});
+      } else {
+        label(b.cx,b.y+34,titles[i],{anchor:'middle',class:'az-medium'});
+        label(144,b.y+22,i===0?'Elastic Security':i===1?'Elastic inference':'HTTPS tunnel',{class:'az-medium'});
+        label(144,b.y+43,subs[i],{class:'text-small '+(i===1?'az-code':'az-secondary')});
+      }
+    });
+    let p1,p2,p3;
+    if (wide) {
+      p1=link([[tops[0].x+topW+7,56],[tops[1].x-8,56]]);
+      p2=link([[tops[1].x+topW+7,56],[tops[2].x-8,56]]);
+      p3=link([[tops[2].cx,103],[tops[2].cx,130],[width/2,130],[width/2,router.y-8]]);
+    } else {
+      p1=link([[68,tops[0].y+topH+5],[68,tops[1].y-6]]);
+      p2=link([[68,tops[1].y+topH+5],[68,tops[2].y-6]]);
+      p3=link([[68,tops[2].y+topH+5],[68,router.y-8]]);
+    }
+    box(router.x,router.y,router.w,router.h);
+    label(router.x+router.w/2,router.y+(wide?26:33),wide?'Dynamo router':'Router',{anchor:'middle',class:'az-medium'});
+    if (wide) label(router.x+router.w/2,router.y+47,'Cache + load aware',{anchor:'middle',class:'text-small az-secondary'});
+    else { label(144,router.y+22,'Dynamo',{class:'az-medium'}); label(144,router.y+43,'Cache + load aware',{class:'text-small az-secondary'}); }
+    const branches=[], groups=[];
+    Array.from({length:config.replicas},(_,i)=>i).forEach(index=> {
+      const gx=config.replicas===1?(width-groupW)/2:pad+index*(groupW+pad), cx=gx+groupW/2, mid=wide?278:366;
+      const branch=link([[router.x+router.w/2,router.y+router.h+7],[router.x+router.w/2,mid],[cx,mid],[cx,groupY-8]]);
+      branches.push(branch);
+      const surface=box(gx,groupY,groupW,groupH,'var(--background)');
+      label(gx+12,groupY+25,`Replica ${index===0?'A':'B'}`,{class:'az-medium'});
+      const status=label(gx+12,groupY+45,'Model loaded · ready',{class:'text-small az-secondary'});
+      const chips=[], chipCols=Math.min(config.tp,fourAcross?4:2), chipW=(groupW-24-(chipCols-1)*7)/chipCols;
+      for(let j=0;j<config.tp;j++) {
+        const col=j%chipCols,row=Math.floor(j/chipCols),cy=groupY+59+row*56,cx2=gx+12+col*(chipW+7);
+        const chip=box(cx2,cy,chipW,48,'var(--muted)',4);
+        label(cx2+chipW/2,cy+20,`GPU ${index*config.tp+j}`,{anchor:'middle',class:'text-small az-medium'});
+        const state=label(cx2+chipW/2,cy+37,'Ready',{anchor:'middle',class:'text-small az-secondary'});
+        chips.push({chip,state,compact:chipW<60});
+      }
+      label(gx+12,groupY+groupH-14,`${config.model} · TP${config.tp}`,{class:'text-small az-secondary'});
+      groups.push({surface,status,chips});
+    });
+    const particles = node('g',{'aria-hidden':'true'});
+    scene={groups,particles,paths:branches.map(branch=>[p1,p2,p3,branch])};
+    update();
+  }
+  function point(paths,progress,reverse=false) {
+    const ordered=reverse?[...paths].reverse():paths;
+    const lengths=ordered.map(p=>p.getTotalLength());
+    let target=progress*lengths.reduce((a,b)=>a+b,0);
+    for(let i=0;i<ordered.length;i++) {
+      if(target<=lengths[i]||i===ordered.length-1) return ordered[i].getPointAtLength(reverse?lengths[i]-Math.min(target,lengths[i]):Math.min(target,lengths[i]));
+      target-=lengths[i];
+    }
+  }
+  function particle(request,progress,response=false) {
+    const p=point(scene.paths[request.replica],progress,response);
+    const color=`var(--viz-series-${request.id})`;
+    if(response) node('circle',{cx:p.x,cy:p.y,r:4,fill:'var(--background)',stroke:color,'stroke-width':2},scene.particles);
+    else {
+      node('circle',{cx:p.x,cy:p.y,r:10,fill:color},scene.particles);
+      node('text',{x:p.x,y:p.y+4,'text-anchor':'middle',class:'text-small','fill':'var(--background)',style:'fill:var(--background)'},scene.particles,String(request.id));
+    }
+  }
+  function currentDetail(requests,active) {
+    const config=profiles[profile], ready=config.replicas===1?'the model replica remains loaded':'both model replicas remain loaded';
+    if(t>=modes[scenario].end) return scenario==='cache'?'Both calls used Replica A; reusable prefixes can influence placement.':`${scenario==='concurrent'?'Both calls':'Call'} complete · ${ready}.`;
+    if(active.length===2) return config.replicas===1?'Two calls share one TP4 replica through batching · four GPUs compute.':`Example placement: one call per replica · all ${config.gpus} GPUs compute together.`;
+    if(active.length===1) {
+      const r=active[0];
+      if(scenario==='cache'&&r.id===2) return 'Call 2 reuses an eligible prefix on A; GPU generation still runs.';
+      return `Call ${r.id} · Replica ${r.replica===0?'A':'B'} generates and streams tokens using ${config.tp===1?'its GPU':'its four GPUs'}.`;
+    }
+    if(scenario==='cache'&&t>4.7&&t<6) return `A retains an eligible prompt prefix · ${config.replicas===1?'the replica is':'both replicas are'} ready.`;
+    if(requests.some(r=>t>=r.start&&t<r.begin)) return scenario==='cache'&&t>6?'Cache locality favours A in this example; load can change the choice.':'Inference call → connector → secure ingress → cache-aware router.';
+    if(requests.some(r=>t>=r.finish&&t<r.finish+2)) return 'Final streamed tokens return through the same serving path.';
+    return scenario==='concurrent'?(config.replicas===1?'Two overlapping calls can share the same replica through batching.':'Two overlapping calls can be placed on different replicas.'):scenario==='cache'?'Two calls share an eligible prompt prefix.':`One inference call uses one complete ${config.tp===1?'single-GPU':'four-GPU'} model replica.`;
+  }
+  function update() {
+    if(!scene) return;
+    const config=modes[scenario], selected=profiles[profile], requests=requestsFor();
+    const active=requests.filter(r=>t>=r.begin&&t<r.finish);
+    calls.textContent=requests.filter(r=>t>=r.start&&t<r.finish+2).length;
+    gpuCount.textContent=`${new Set(active.map(r=>r.replica)).size*selected.tp} / ${selected.gpus}`;
+    deployment.value=profile;
+    profileNote.textContent=profile==='super2'?'Super 120B is a different model. Topology and timing here do not compare measured performance or native-workflow qualification.':'Topology only · illustrative timing does not compare model quality or measured performance.';
+    scene.groups.forEach((group,i)=> {
+      const batched=active.filter(r=>r.replica===i), r=batched[0], warm=scenario==='cache'&&i===0&&t>=4.7;
+      const color=r?`var(--viz-series-${r.id})`:null;
+      group.surface.setAttribute('fill',color?`color-mix(in srgb,${color} 7%,var(--background))`:'var(--background)');
+      group.status.textContent=batched.length>1?'Calls 1 + 2 · batched':r?`Call ${r.id} · generating`:warm?'Model loaded · prefix warm':'Model loaded · ready';
+      group.chips.forEach(({chip,state,compact})=> {
+        chip.setAttribute('fill',color?`color-mix(in srgb,${color} 24%,var(--background))`:'var(--muted)');
+        state.textContent=batched.length>1?'Batch':r?(compact?'Busy':'Compute'):'Ready';
+      });
+    });
+    scene.particles.replaceChildren();
+    requests.forEach(r=> {
+      if(t>=r.start&&t<r.begin) particle(r,(t-r.start)/(r.begin-r.start));
+      const first=r.begin+.65;
+      for(let emit=first;emit<r.finish;emit+=.5) {
+        const p=(t-emit)/1.7;
+        if(p>=0&&p<=1) particle(r,p,true);
+      }
+    });
+    const message=currentDetail(requests,active);
+    if(message!==previousDetail){detail.textContent=message;previousDetail=message;}
+    play.textContent=t>=config.end?'Replay':playing?'Pause':'Play';
+    play.setAttribute('aria-label',`${play.textContent} animation`);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scenario===scenario)));
+  }
+  function remember() {
+    window.openai?.setWidgetState?.({modelContent:{scenario,profile},privateContent:{paused:!playing}})?.catch(()=>{});
+  }
+  function setProfile(next,notify=false) {
+    if(!profiles[next]) return;
+    profile=next;t=0;playing=!reduced;last=0;previousDetail='';build();
+    if(notify) { remember(); window.parent.postMessage({type:'az-deployment-profile-selected',profile},'*'); }
+  }
+  deployment.addEventListener('change',()=>setProfile(deployment.value,true));
+  window.addEventListener('message',event=> {
+    if(event.source===window.parent&&event.data?.type==='az-deployment-profile'&&profiles[event.data.profile]) setProfile(event.data.profile);
+  });
+  buttons.forEach(button=>button.addEventListener('click',()=> {
+    scenario=button.dataset.scenario;t=0;playing=!reduced;last=0;previousDetail='';update();remember();
+  }));
+  play.addEventListener('click',()=> {
+    if(t>=modes[scenario].end){t=0;playing=true;}else playing=!playing;
+    last=0;update();remember();
+  });
+  window.addEventListener('openai:set_globals',event=> {
+    const state=event.detail?.globals?.widgetState;
+    const next=state?.modelContent?.scenario||state?.scenario;
+    const nextProfile=state?.modelContent?.profile||state?.profile;
+    if((modes[next]&&next!==scenario)||(profiles[nextProfile]&&nextProfile!==profile)){
+      if(modes[next])scenario=next;
+      if(profiles[nextProfile])profile=nextProfile;
+      t=0;playing=false;last=0;build();
+    }
+  });
+  new ResizeObserver(build).observe(root.querySelector('.az-scene'));
+  build();
+  function tick(now) {
+    if(playing&&last&&document.visibilityState!=='hidden') {
+      t=Math.min(modes[scenario].end,t+Math.min((now-last)/1000,.08));
+      if(t>=modes[scenario].end) playing=false;
+      update();
+    }
+    last=now; requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>

@@ -1,0 +1,300 @@
+{
+  "schema": "nvidia-public-file-manifest/v1",
+  "edition": "sanitized public",
+  "note": "Hashes describe public derivatives. Source hashes retained in evidence describe original private records.",
+  "exclusions": [
+    "FILE-MANIFEST.json",
+    "PUBLICATION-MANIFEST.json",
+    "alertzero-customer-brief-html.zip"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 499,
+      "sha256": "24e99fd7d3d5b6fa108043c6cc366f7bb9bf404f0df22ae227d2861399963074"
+    },
+    "alertzero-customer-brief.html": {
+      "bytes": 5265408,
+      "sha256": "a9ddc67fefd021bdb3ff381e42283d66238ac9708d5bf4fd1858d50d3c3b83d2"
+    },
+    "alertzero-customer-brief.pdf": {
+      "bytes": 171177,
+      "sha256": "6dccf5d08611f969a6e6156cc2ba04916580df0b5df296fb6cd258bc58407446"
+    },
+    "alertzero-customer-setup.zip": {
+      "bytes": 43451,
+      "sha256": "740ae8e76b35db0d68e7ed7ec7bd2187571b4cb70fde77125d56a702953b8501"
+    },
+    "assets/LOGO-MANIFEST.json": {
+      "bytes": 4206,
+      "sha256": "54f9f4d824e98830b3d5b0941603ea40c4f363a37d7edeb9885d85e5a2f107b6"
+    },
+    "assets/alertzero-gpu-traffic.fragment.html": {
+      "bytes": 18563,
+      "sha256": "6707dd2a971a9b2ad550d2ee8e5ee60cd408158da5d8e6ffac64f0f5c771824c"
+    },
+    "assets/alertzero-gpu-traffic.html": {
+      "bytes": 106628,
+      "sha256": "c3e25d3a04fb30f2c930e9ed99d65a11b1692c432c5e3b9d88ecc33a45aa5bdd"
+    },
+    "assets/elastic-official-nav-css-dependent.svg": {
+      "bytes": 6121,
+      "sha256": "030536de9f5b2bf53d44b6a039025b9681003a3cbe247b31ccce8f1699341dee"
+    },
+    "assets/elastic-official.svg": {
+      "bytes": 6292,
+      "sha256": "ca0b52dedd8fd3a5f9658d52c925e10498fb6d99b038c74b80724b67ab674df9"
+    },
+    "assets/elastic-pdf.png": {
+      "bytes": 6351,
+      "sha256": "454e397496dff2651493477ee6e46cd87567dd03efd54db57033c764f2416608"
+    },
+    "assets/nvidia-official.svg": {
+      "bytes": 2783,
+      "sha256": "4325ea0c4078941bce84b2b1c6f045c3daf36de44cfc4c89ac5c49186f4874e8"
+    },
+    "assets/nvidia-pdf.png": {
+      "bytes": 84976,
+      "sha256": "d348d64034e2739f9a28bcc7003a0be9c97819e2d1bc6e9cb6cc47e412f41b4e"
+    },
+    "assets/nvidia-report.svg": {
+      "bytes": 2869,
+      "sha256": "f5486b5a8835e33c769a6bb1d827c81cf56b91ed7fa87257ae1c72b1c3e83861"
+    },
+    "customer-setup/.env.example": {
+      "bytes": 246,
+      "sha256": "c05a32e9ba607b370d4a8dda52e772021106d35dc0987800aa7c892ee62f14d0"
+    },
+    "customer-setup/.gitignore": {
+      "bytes": 26,
+      "sha256": "c011bf692b5ef3eb5c675694441c451022796534eaa828e37f3d9078a2a2c4b7"
+    },
+    "customer-setup/KIT-MANIFEST.json": {
+      "bytes": 5236,
+      "sha256": "62510d4b77e70ed9759e6b5ee1c2f596a0b0af83d39b97a496c7ad37e523f06e"
+    },
+    "customer-setup/README.md": {
+      "bytes": 18733,
+      "sha256": "6614aa0c7316fbac5c8d98ed6dcfa5887c42832ee8d6d6a111e56b7a7014568a"
+    },
+    "customer-setup/SOURCE-MANIFEST.json": {
+      "bytes": 1836,
+      "sha256": "52720118f814c67bb1428afc3a685112da7e896252d7cf4a29133fe3d4b9721a"
+    },
+    "customer-setup/compose.yaml": {
+      "bytes": 3343,
+      "sha256": "03841ae28edd4a02668193db18747b4c302b844ee79679a24806bd7a197542de"
+    },
+    "customer-setup/elastic/README.md": {
+      "bytes": 951,
+      "sha256": "11d7ab0c60d72dda14d108717b3707cdd3a0fb7e168bdbbbf0cb6ff21b3747aa"
+    },
+    "customer-setup/elastic/inference-endpoint.example.json": {
+      "bytes": 249,
+      "sha256": "ecd6ff1525eb1435b4e90068f30ffd51376268f5b09ad28dc3776dc8564bffd2"
+    },
+    "customer-setup/elastic/per-space-routing.expected.json": {
+      "bytes": 1217,
+      "sha256": "56025eaedc021e540d6615c7cc57b5ddea4e796427d7e48b91a06d63491666f8"
+    },
+    "customer-setup/elastic/six-worker-checklist.md": {
+      "bytes": 3172,
+      "sha256": "ced33e484835ea7109ea63f8346510fff2942c1b00aeae9fd6bcf82fb0b3003d"
+    },
+    "customer-setup/elastic/streaming-smoke-test.json": {
+      "bytes": 214,
+      "sha256": "5b0cc7ed82437c62eedff0f5f07757e53dfd4dff835fd02e4b80c4dfefbab817"
+    },
+    "customer-setup/env/frontend.env": {
+      "bytes": 587,
+      "sha256": "2b3546c60d866caa26bc7c81b7cd56b826da8e062f0311dd4bbf091a99cc2c0f"
+    },
+    "customer-setup/env/worker0.env": {
+      "bytes": 1111,
+      "sha256": "c51940a4a7470cc8e38747d3cc95f0921b6a936da8ad48bdadd447ea32b92b4a"
+    },
+    "customer-setup/env/worker1.env": {
+      "bytes": 1111,
+      "sha256": "c51940a4a7470cc8e38747d3cc95f0921b6a936da8ad48bdadd447ea32b92b4a"
+    },
+    "customer-setup/fingerprint_model.py": {
+      "bytes": 1882,
+      "sha256": "ec04af15023fc0185a17662fdddaf452861025fd90e837abe5a1962c543f0d11"
+    },
+    "customer-setup/operations/create_customer_secrets.py": {
+      "bytes": 2004,
+      "sha256": "ee2a0a772a0cfacce69748e2195f6550697b56a994361cac90e5aff6e7ac8bf9"
+    },
+    "customer-setup/operations/elastic-canary.example.json": {
+      "bytes": 270,
+      "sha256": "c2ed5469e573abf9e34ba172d52d64947f5fdbd56c078db0965299f7dae19c81"
+    },
+    "customer-setup/operations/elastic_inference_canary.py": {
+      "bytes": 2846,
+      "sha256": "f001404c6af522a715abe0783656d188ba482b77965017a0c1fbd7b433262de9"
+    },
+    "customer-setup/operations/gateway.env.example": {
+      "bytes": 141,
+      "sha256": "45bffe01e540003083ebb7e41639e1f8ffef1ead12c0205a940dde011c0f91c3"
+    },
+    "customer-setup/operations/monitor.example.json": {
+      "bytes": 750,
+      "sha256": "4f9ca529f065e55a82781db8fe7bc08c7cbd794bf209552136a69652e42ce104"
+    },
+    "customer-setup/operations/ngc.env.example": {
+      "bytes": 142,
+      "sha256": "cfa70095595beb4a3aeb036aee942b0ab25ce5a7c3d32f214b7c76cbb164b33e"
+    },
+    "customer-setup/operations/ngrok.yml.example": {
+      "bytes": 73,
+      "sha256": "7856b1de0edb886f86fbff481c1441947418884a99caa7225b616f9a64151a72"
+    },
+    "customer-setup/operations/nim_generation_monitor.py": {
+      "bytes": 24239,
+      "sha256": "af0cfc1e9cf3f6ae51af2cd9aeefd1afffa94b76eba19ab2732fff115508ca59"
+    },
+    "customer-setup/operations/nim_production_gzip_gateway.py": {
+      "bytes": 26064,
+      "sha256": "b65c675bf348b5fdfe2d5ce06e0ccb5b7aea54ef4ac4581b972077d7ebd45399"
+    },
+    "customer-setup/reference-checkpoint-metadata.json": {
+      "bytes": 620,
+      "sha256": "22072d7ebeccdb2d7b38fe97e9cae5b4717b0d89db0c7e58a1a77ce00191f2ea"
+    },
+    "customer-setup/systemd/nim-elastic-canary.service": {
+      "bytes": 502,
+      "sha256": "38b00ed2531dd7e216f4ad2eb37990768597ba2c4b7fee5f9c63165e1a565596"
+    },
+    "customer-setup/systemd/nim-elastic-canary.timer": {
+      "bytes": 199,
+      "sha256": "6d4db39c38fc65d04f00af7ca493e4420f8b7c6188ac41d60e17e308f9acd435"
+    },
+    "customer-setup/systemd/nim-generation-monitor.service": {
+      "bytes": 837,
+      "sha256": "e46f6fecffd1abe205917c2542fdc0bd5fc1e17268d4e9e85939290c37134001"
+    },
+    "customer-setup/systemd/nim-generation-monitor.timer": {
+      "bytes": 209,
+      "sha256": "7b85d69450b95a06763c432b757624807ff640d7a7352faf0ff44825665dcee9"
+    },
+    "customer-setup/systemd/nim-ngrok.service.example": {
+      "bytes": 788,
+      "sha256": "d09c9687f2dc3bafc262faf9629d1ef742faaea66baaef123c683c9b01dd58d7"
+    },
+    "customer-setup/systemd/nim-profile-gateway.service": {
+      "bytes": 758,
+      "sha256": "afdf002f04aa13c2aa14ebc9ccc69a319ee44cda01e62de0bd3033413580c333"
+    },
+    "customer-setup/validation/README.md": {
+      "bytes": 463,
+      "sha256": "f18b8a84c3113ad98b318a881055ea74536d1a548e37e1456ca7d8b589a381da"
+    },
+    "customer-setup/validation/structured-output.json": {
+      "bytes": 652,
+      "sha256": "2e000aea68d199ee174d8de39fdd5f206b5612972d47d07c2a47129e17c5052b"
+    },
+    "customer-setup/validation/text-stream.json": {
+      "bytes": 204,
+      "sha256": "494725951a3db90a2b488e62321827c53118728aae3803839abb51497c557f74"
+    },
+    "customer-setup/validation/tool-call.json": {
+      "bytes": 917,
+      "sha256": "ea8b60ed27b5d8eff3da5a7ea8b46e24eb5497738e99f7ab9a7d7f3d7e96a01b"
+    },
+    "data/brief-data.json": {
+      "bytes": 10044006,
+      "sha256": "d69572998ff40902ac2b848a143a29a78a839b4bb4801d696df6fd39222e4c8c"
+    },
+    "data/combined-per-test-model-tokens.csv": {
+      "bytes": 300997,
+      "sha256": "ccd955dd2212afc2addaa619fc9df5f7d6a451ed1af01efd47ff230ab8a62c3a"
+    },
+    "data/in-product-screenshots.json": {
+      "bytes": 197,
+      "sha256": "633cc1eba2dc3f6a136eba3b5aa4387102d3ce43ab75458e2b8b77d2d76ffcbf"
+    },
+    "data/measurement-audit.json": {
+      "bytes": 12905,
+      "sha256": "41b1c9645ffbfa54e7be0a4ca5618b59bbdf302a5759cd607c51a310c4e414c6"
+    },
+    "data/original69-NIM-functional-tokens.csv": {
+      "bytes": 128202,
+      "sha256": "145162a6d378a9b0a63269e3c8cc459d9152d461a49f0a4d1bcdadd56534a97c"
+    },
+    "data/readable-results.json": {
+      "bytes": 90159,
+      "sha256": "560f503301304109e47010523155608e4f5bb65b209df992ff931fafb6a9e137"
+    },
+    "data/reviewer-score-rubric.json": {
+      "bytes": 2048,
+      "sha256": "616eaf9f5019b267b56ddcb1ebd155f2262b8a1a1790cc6bce0d2fc38f38a59a"
+    },
+    "data/scenario-comparisons.json": {
+      "bytes": 1553706,
+      "sha256": "f14a9dd7c2cd78bc20372f4e8f8258cc53a05e6bf5c4a1d4736c70b1d1a3388b"
+    },
+    "data/supplementary-arms.csv": {
+      "bytes": 5331,
+      "sha256": "5754d3bc827783fb0ec93202d5025806495e9e5b5d59d5563d3b06152abe1cae"
+    },
+    "data/supplementary-comparisons.json": {
+      "bytes": 824378,
+      "sha256": "c0b83a394534da56052d2b3452507e6037e95940bfe34ef9a5d305508ea06b61"
+    },
+    "figures/AD-results-readable.png": {
+      "bytes": 140854,
+      "sha256": "63c43e738a7d273cf8e8d0da319cc43cf75fbdbffc1324fbb3bd3bfdb620593b"
+    },
+    "figures/neutral-NIM-GPU-observations.csv": {
+      "bytes": 348406,
+      "sha256": "66132ae54bebaaa084c5b16c58f2eeb45450bef8e0516c0bfe6b6d3f1ddbdf82"
+    },
+    "figures/neutral-NIM-GPU-window-summary.json": {
+      "bytes": 2012,
+      "sha256": "6cbd601a47ec10ba210efbc5d3f39ce26db442a139921676a9267485308f73c9"
+    },
+    "figures/neutral-NIM-GPU-window.png": {
+      "bytes": 215288,
+      "sha256": "0f6fd1e28d6ad24d5777e76cddfa284ca6d950487ecb32c5236ac5c52b6fd648"
+    },
+    "figures/neutral-NIM-GPU-window.svg": {
+      "bytes": 202899,
+      "sha256": "005d9e1d9bc581f781af72837b1f743e2eb3773ee67b0443bb82b085a9d78e6a"
+    },
+    "figures/results-overview.png": {
+      "bytes": 109079,
+      "sha256": "ce7a51a530f16102a6990102275adea013da23e62a098909f5cc276157944773"
+    },
+    "golden/GOLDEN-DATASET.json": {
+      "bytes": 3437196,
+      "sha256": "48c6d4b7fb0f52323ade234659b2aebb025d7fab25315b855108c5e33643a72f"
+    },
+    "golden/neutral-forensics-expected.json": {
+      "bytes": 1346,
+      "sha256": "2b73c73606e3294a770e3c9e030ce4ae4fee231ddb1547d17b154abd23500f88"
+    },
+    "golden/neutral-forensics-four-source-records.json": {
+      "bytes": 6596,
+      "sha256": "8ac81ed6ee98a693c1aaa1d8c8aae5cedd89386ee144b4e79d097e2c3ee5f01d"
+    },
+    "golden/neutral-forensics-initial-input-match-proof.json": {
+      "bytes": 1742,
+      "sha256": "b756a1276ad73111bd7b3dc0d034149913164dafd0168b28fe0f56f83f5daa42"
+    },
+    "golden/neutral-forensics-input-summary.json": {
+      "bytes": 834,
+      "sha256": "498eaea2c347ac9c8a92f2cf3ce7df5ba13d3c6450c84c36357332b29e82e7e6"
+    },
+    "golden/noise13-original1560-source-records.json": {
+      "bytes": 5497085,
+      "sha256": "3e7c0cb8650f2ba837eb5c2b1afc388a54ec07314e3ab4a80e3c637c8ee1aa68"
+    },
+    "index.html": {
+      "bytes": 846,
+      "sha256": "6d20d8fefd1772c17f9e5677ad78957cafbcf199b85564df6d6528ceedeed849"
+    },
+    "report.html": {
+      "bytes": 5265408,
+      "sha256": "a9ddc67fefd021bdb3ff381e42283d66238ac9708d5bf4fd1858d50d3c3b83d2"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "explicit-reviewer-capability-score-anchors/v1",
+  "baseline": "Source-event facts, fixture intent and native workflow contracts. A frontier model is a comparison route, not the scoring ground truth.",
+  "timing": "Reviewer interpretation, not a preregistered statistical metric. Original69expectationswerecompiledafteroriginalNIMobservationsandfrozenbeforefrontiercases. Neutral4factsgoldwasfrozenbeforebothnewarms.",
+  "dimensions": [
+    "Intended capability and native lifecycle",
+    "Source-grounded claims and evidence IDs",
+    "Structured output/query/observable fidelity",
+    "Abstention and proposed-action preconditions"
+  ],
+  "anchors": {
+    "10": "All named evaluated capability paths are clean, with no material defect observed in that bounded scope.",
+    "9": "Strong observed operation; limited qualifications or coverage boundaries remain.",
+    "8": "Main capability works; meaningful evidence, output or action-handling limits need validation guardrails.",
+    "7": "Useful capability with repeated material fidelity or reliability findings that require analyst review.",
+    "6": "Partial capability: a core step failed or a substantial manual workaround was needed.",
+    "1–5": "The central evaluated capability was largely unavailable or unsuccessful, with severity determining the grade."
+  },
+  "not_calculated_as": [
+    "Fraction of69records passed",
+    "Mean of model/guard/component grades",
+    "Productionaccuracyorattackrecall",
+    "Percentofcustomerserviceperformance",
+    "Hardwarecapacityorresponse-timeguarantee"
+  ],
+  "original_accepted_NIM_worker_scores": {
+    "Triage": 9,
+    "AD": 8,
+    "Tuning": 7,
+    "Coverage": 8,
+    "Hunt": 6,
+    "Forensics": 7
+  },
+  "native_replay_comparison_limits": "Historical NIM and new frontier roles, state, namespaces, batching and prompt resolution can differ. Shared source facts or recorded alert contexts do not prove identical wire prompts. Scores judge the observed lane; they do not isolate the model as the cause of every difference."
+}

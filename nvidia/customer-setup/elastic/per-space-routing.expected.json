@@ -1,0 +1,54 @@
+{
+  "documentation_only": true,
+  "note": "Expected relevant values; use UI and preserve unrelated existing settings and feature mappings. Internal preview routes are not a stable public automation API.",
+  "settings": {
+    "genAiSettings:defaultAIConnector": "nim-alertzero",
+    "genAiSettings:defaultAIConnectorOnly": true,
+    "genAiSettings:tokenUsageTracking": true,
+    "securitySolution:enableAlertZero": true,
+    "contextEngine:enabled": true,
+    "securitySolution:enableAttackDiscoveryWorkflows": true
+  },
+  "features": [
+    {
+      "feature_id": "alertzero_efficient",
+      "endpoints": [
+        {
+          "id": "nim-alertzero"
+        }
+      ]
+    },
+    {
+      "feature_id": "alertzero_balanced",
+      "endpoints": [
+        {
+          "id": "nim-alertzero"
+        }
+      ]
+    },
+    {
+      "feature_id": "alertzero_frontier",
+      "endpoints": [
+        {
+          "id": "nim-alertzero"
+        }
+      ]
+    },
+    {
+      "feature_id": "agent_builder_fast",
+      "endpoints": [
+        {
+          "id": "nim-alertzero"
+        }
+      ]
+    },
+    {
+      "feature_id": "agent_builder",
+      "endpoints": [
+        {
+          "id": "nim-alertzero"
+        }
+      ]
+    }
+  ]
+}

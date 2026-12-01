@@ -1,0 +1,10 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with exactly: NIM connection verified"
+    }
+  ],
+  "max_completion_tokens": 512
+}
