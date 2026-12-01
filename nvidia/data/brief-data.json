@@ -454438,7 +454438,7 @@
         }
       }
     ],
-    "usage": "Official artwork identifies the tested products without vendor endorsement. Both logos are presented on white with balanced optical sizes, natural proportions and clear spacing. Elastic uses official light-theme colors. NVIDIA presentation removes only its oversized empty canvas; its vector artwork is unchanged.",
+    "usage": "Official artwork identifies the products evaluated by Elastic and validated by NVIDIA. Both logos are presented on white with balanced optical sizes, natural proportions and clear spacing. Elastic uses official light-theme colors. NVIDIA presentation removes only its oversized empty canvas; its vector artwork is unchanged.",
     "trademark_notice": "Elastic is a trademark of elasticsearch B.V. NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation.",
     "offline": "Self-contained official Elastic artwork and the fitted NVIDIA presentation SVG are embedded as data URIs; no external asset request is made. Original source assets are retained in the bundle.",
     "acquisition_history": [
@@ -456576,5 +456576,9 @@
         ]
       }
     }
+  },
+  "evaluation_attribution": {
+    "evaluated_by": "Elastic",
+    "validated_by": "NVIDIA"
   }
 }

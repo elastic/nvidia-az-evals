@@ -147,7 +147,7 @@ export function NvidiaHero({ titleRef }) {
             line-height: 25px;
           `}
         >
-          AlertZero customer evaluation on NVIDIA NIM: results, workload planning, setup, and public evaluation evidence.
+          AlertZero evaluated by Elastic and validated by NVIDIA: results, workload planning, setup, and public evidence.
         </p>
         <p
           css={css`
@@ -157,7 +157,7 @@ export function NvidiaHero({ titleRef }) {
             line-height: 21px;
           `}
         >
-          Independent customer evaluation • NVIDIA B200
+          Evaluated by Elastic • Validated by NVIDIA
         </p>
         <EuiFlexGroup
           gutterSize="s"

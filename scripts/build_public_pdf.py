@@ -172,7 +172,7 @@ def build():
     brand=Table([logos],colWidths=[WIDTH/2,WIDTH/2])
     brand.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'MIDDLE'),('ALIGN',(0,0),(0,0),'LEFT'),('ALIGN',(1,0),(1,0),'RIGHT'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0)]))
     story=[brand,Spacer(1,20),p('AlertZero on NVIDIA NIM','TitlePublic'),p('Deployment, measured performance and customer setup','H2Public'),
-           p('Public edition - updated after NVIDIA technical review. A validated reference configuration for supervised evaluation; no vendor certification or customer SLA is claimed.'),
+           p('Evaluated by Elastic and validated by NVIDIA. Public edition of the reference configuration, measurements and setup guidance; no vendor certification or customer SLA is claimed.'),
            architecture(), Spacer(1,10),
            p('One 8 x B200 node runs two full Nemotron 3 Ultra replicas. Each 550B-A55B NVFP4 replica spans four GPUs. NIM 3.0 and Dynamo provide KV-aware routing; all six AlertZero workers can use the local model through Elastic inference.'),
            p('Native functional checks used the restored eight-GPU baseline. The separate synthetic AD load tests used candidate settings that were subsequently rolled back. Keep these evidence sets separate.'),

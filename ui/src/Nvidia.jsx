@@ -2498,7 +2498,7 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
       headerProps={{ overlay: true, elevateOnScroll: true, contentInset: true }}
       hero={<NvidiaHero titleRef={titleRef} />}
       title="NVIDIA NIM report"
-      description="AlertZero customer evaluation on NVIDIA NIM: results, sizing, setup, and in-product evidence."
+      description="AlertZero evaluated by Elastic and validated by NVIDIA: results, workload planning, setup, and public evidence."
     >
       {error ? (
         <LoadError message={error} />

@@ -2,6 +2,8 @@
 
 Standalone public report: **https://nvidia-az.secpms.co/**
 
+**Evaluated by Elastic and validated by NVIDIA.**
+
 This repository contains the sanitized public NVIDIA evaluation, migrated from the merged NVIDIA report in `elastic/agentic-soc-eval-results` at source commit `ad84111f6fbe72b2a36a265916244b824e849d35`. It preserves the latest EUI presentation while using a dedicated repository and Pages domain. The source site is not modified.
 
 ## What is included
