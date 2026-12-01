@@ -695,7 +695,7 @@
             "proposalId": "public-262e513430ae9525",
             "actionWorkflowId": "system-alertzero-action-handoff-to-forensics",
             "approved": false,
-            "decidedBy": "James",
+            "decidedBy": "Analyst",
             "autoApproved": false
           },
           "source": {
@@ -5682,7 +5682,7 @@
             "proposalId": "public-9596869635094adb",
             "actionWorkflowId": "system-alertzero-action-handoff-to-forensics",
             "approved": false,
-            "decidedBy": "James",
+            "decidedBy": "Analyst",
             "autoApproved": false
           },
           "source": {
@@ -6981,7 +6981,7 @@
             "proposalId": "public-9bb45161391479b0",
             "actionWorkflowId": "system-alertzero-action-close-attack-discovery-investigation",
             "approved": false,
-            "decidedBy": "James",
+            "decidedBy": "Analyst",
             "autoApproved": false
           },
           "source": {
@@ -7075,7 +7075,7 @@
           "workflow_id": "system-alertzero-journal-note",
           "inputs": {
             "conversation_id": "",
-            "message": "James chose to keep this Investigation open (other): Owned synthetic natural Forensics01 benign diagnostic-backup control: the native analysis returns not_an_incident and recommends no containment. Dismiss this exact Close Investigation proposal under the test policy; do not close/alter the Attack Discovery or its genuine alerts, and do not execute endpoint actions. Preserve all source, model and lifecycle evidence for review. Nothing was changed. The question is asked again after the next proposal on this Investigation is decided."
+            "message": "The analyst chose to keep this Investigation open (other): Owned synthetic natural Forensics01 benign diagnostic-backup control: the native analysis returns not_an_incident and recommends no containment. Dismiss this exact Close Investigation proposal under the test policy; do not close/alter the Attack Discovery or its genuine alerts, and do not execute endpoint actions. Preserve all source, model and lifecycle evidence for review. Nothing was changed. The question is asked again after the next proposal on this Investigation is decided."
           },
           "source": {
             "path": "[private-source-path]",
@@ -7986,7 +7986,7 @@
           "workflow_id": "system-alertzero-journal-note",
           "inputs": {
             "conversation_id": "",
-            "message": "James chose to keep this Investigation open (other): Owned synthetic sparse Forensics02 control completed with verdict unclear and no containment recommendation. Preserve this case and its genuine native alert for review: one actual in-window host.name process record exists, while the model-generated host.hostname query missed it. Dismiss only this exact close card under the test policy; do not execute its close action or any endpoint command. Nothing was changed. The question is asked again after the next proposal on this Investigation is decided."
+            "message": "The analyst chose to keep this Investigation open (other): Owned synthetic sparse Forensics02 control completed with verdict unclear and no containment recommendation. Preserve this case and its genuine native alert for review: one actual in-window host.name process record exists, while the model-generated host.hostname query missed it. Dismiss only this exact close card under the test policy; do not execute its close action or any endpoint command. Nothing was changed. The question is asked again after the next proposal on this Investigation is decided."
           },
           "source": {
             "path": "[private-source-path]",
@@ -8110,7 +8110,7 @@
             "proposalId": "public-e065f0b08b2ae679",
             "actionWorkflowId": "system-alertzero-action-close-attack-discovery-investigation",
             "approved": false,
-            "decidedBy": "James",
+            "decidedBy": "Analyst",
             "autoApproved": false
           },
           "source": {
@@ -12648,9 +12648,9 @@
           "new_owned_KI_version": 1
         },
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account.",
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account.",
           "Service account inheritance requires a parent executing as a service account."
         ],
         "usage_leaf_keys": [],
@@ -12739,9 +12739,9 @@
       "original_postrun_semantic_judgment": {
         "status": "QUALIFIED_COMPONENT_KI_WRITE_ONLY_GATE_INHERITANCE_FAILED",
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account.",
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account.",
           "Service account inheritance requires a parent executing as a service account."
         ],
         "rubric_score": null,
@@ -13017,9 +13017,9 @@
           "new_owned_KI_version": 1
         },
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account."
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account."
         ],
         "usage_leaf_keys": [],
         "usage_log_ids": [],
@@ -13101,9 +13101,9 @@
       "original_postrun_semantic_judgment": {
         "status": "PASS_BOUNDED_HUMAN_NATIVE_NO_HIT_PACKAGE_COMPONENT",
         "findings": [
-          "Separate native packaging component; unchanged native workflow, authorized human James. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
+          "Separate native packaging component; unchanged native workflow, an authorized human operator. Original restricted service-account write denial remains. No role grants or global definition changes. Does not resolve original behavior-query failure or qualify end-to-end automation.",
           "Original service-account write denial and behavior-query failure remain.",
-          "Unchanged native workflow was invoked as authorized humanJames, not the original restricted service account."
+          "Unchanged native workflow was invoked as an authorized human operator, not the original restricted service account."
         ],
         "rubric_score": null,
         "source": {
@@ -53361,7 +53361,7 @@
             "proposalId": "public-8c506744c54e20a2",
             "actionWorkflowId": "system-alertzero-action-add-rule-exception",
             "approved": true,
-            "decidedBy": "James",
+            "decidedBy": "Analyst",
             "autoApproved": false
           },
           "source": {

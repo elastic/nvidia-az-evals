@@ -23,6 +23,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'nvidia'
 DATA = json.loads((REPORT / 'data/brief-data.json').read_text())
+NARRATIVE = json.loads((REPORT / 'data/presentation-text.json').read_text())['replacements']
 INK = colors.HexColor('#163f4b')
 TEAL = colors.HexColor('#007f86')
 GREEN = colors.HexColor('#76b900')
@@ -44,6 +45,7 @@ styles.add(ParagraphStyle(name='CodePublic', fontName='Courier', fontSize=8,
                           spaceAfter=9))
 
 def clean(text):
+    if isinstance(text,str):text=NARRATIVE.get(text,text)
     text = unescape(str(text)).replace('\u00a0', ' ')
     return text.translate(str.maketrans({'\u2011':'-', '\u2013':'-', '\u2014':' - ', '\u2192':' > ', '\u00d7':' x ', '\u2264':'<=', '\u2265':'>=', '\u2026':'...', '\u2022':'-'}))
 
@@ -213,7 +215,7 @@ def build():
               p('These are retained case-based reviewer capability scores on authored synthetic checks, not accuracy percentages or a full-worker capacity benchmark. Native workflow completion is distinct from the correctness of the model response.')]
     rows=[['Worker','NIM score / 10','Observed result and limit']]
     for w in DATA['worker_summary']:
-        rows.append([w['worker'],str(w.get('aggregate_rating','-')),w['outcome']+' '+w['limitation']])
+        rows.append([w['worker'],str(w.get('aggregate_rating','-')),NARRATIVE.get(w['outcome'],w['outcome'])+' '+NARRATIVE.get(w['limitation'],w['limitation'])])
     story += [table(rows,[WIDTH*.14,WIDTH*.14,WIDTH*.72]),Spacer(1,12),
               p('How to read the comparison','H2Public'),
               p('NIM and frontier results retain their original input, stage and timing boundaries. Differing inputs, tool fan-out, caching and stage coverage prevent a simple speed ratio. The public per-test ledger preserves input/output token counts and reviewer findings; private run/chat links have been removed.'),
@@ -249,9 +251,9 @@ def build():
             exp=c.get('expected',{}).get('display_expected',[])
             nim=c.get('nim',{}).get('actual_summary') or c.get('scenario','')
             front=c.get('frontier',{}).get('actual_summary') or c.get('frontier',{}).get('outcome','See structured comparison.')
-            story.append(KeepTogether([p(title,'H2Public'),p('Expected: '+' '.join(exp))] if exp else [p(title,'H2Public')]))
-            story.append(p('NIM: '+str(nim)))
-            story.append(p('Frontier: '+str(front)))
+            story.append(KeepTogether([p(title,'H2Public'),p('Expected: '+' '.join(NARRATIVE.get(v,v) for v in exp))] if exp else [p(title,'H2Public')]))
+            story.append(p('NIM: '+str(NARRATIVE.get(nim,nim))))
+            story.append(p('Frontier: '+str(NARRATIVE.get(front,front))))
     doc=SimpleDocTemplate(str(REPORT/'alertzero-customer-brief.pdf'),pagesize=A4,
                           rightMargin=18*mm,leftMargin=18*mm,topMargin=18*mm,bottomMargin=23*mm,
                           title='AlertZero on NVIDIA NIM - Public evaluation',author='Elastic',

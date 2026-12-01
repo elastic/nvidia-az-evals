@@ -13,16 +13,16 @@
       "sha256": "24e99fd7d3d5b6fa108043c6cc366f7bb9bf404f0df22ae227d2861399963074"
     },
     "alertzero-customer-brief.html": {
-      "bytes": 5265524,
-      "sha256": "424539c6511bc0dca6e34e21b64890681a161b782bab9d694e8f4d503d637260"
+      "bytes": 5307029,
+      "sha256": "2ef04bdced53a60ea95c959dde657a6e8ce53ff3841e758e2ac38a31814c3096"
     },
     "alertzero-customer-brief.pdf": {
-      "bytes": 171160,
-      "sha256": "3c0c73cd514f66669ea6610c8fbd6d23da89636ffac5ab976e68b5bbcad48e49"
+      "bytes": 171437,
+      "sha256": "1dcae60bc5d254ef0cd8e0fa028b679bbc0e2edf79e791dcff789c515f3466a4"
     },
     "alertzero-customer-setup.zip": {
       "bytes": 43451,
-      "sha256": "d036647af517ff196f4d61495c8a0a4818f57a88fbbbf3d550871ace69c41421"
+      "sha256": "61015eea6c0424a7d9a73965a7f3ff989f87fe30c183818d54a4654886cb9c59"
     },
     "assets/LOGO-MANIFEST.json": {
       "bytes": 4217,
@@ -33,8 +33,8 @@
       "sha256": "6707dd2a971a9b2ad550d2ee8e5ee60cd408158da5d8e6ffac64f0f5c771824c"
     },
     "assets/alertzero-gpu-traffic.html": {
-      "bytes": 106628,
-      "sha256": "c3e25d3a04fb30f2c930e9ed99d65a11b1692c432c5e3b9d88ecc33a45aa5bdd"
+      "bytes": 1380,
+      "sha256": "abdbe5c81cbedddc6326341c670ea98085e68d83a6258f143086ee8e963e106f"
     },
     "assets/elastic-official-nav-css-dependent.svg": {
       "bytes": 6121,
@@ -201,8 +201,8 @@
       "sha256": "ea8b60ed27b5d8eff3da5a7ea8b46e24eb5497738e99f7ab9a7d7f3d7e96a01b"
     },
     "data/brief-data.json": {
-      "bytes": 10044112,
-      "sha256": "eeadacd5292a4e1a5ad842847512a25ba6cec6380636f80147cf2f2c3914409a"
+      "bytes": 10044216,
+      "sha256": "7f53e998a9c8a2ba19d2078122708d35b819a8e1df3384edbfbf190076b00dc8"
     },
     "data/combined-per-test-model-tokens.csv": {
       "bytes": 300997,
@@ -217,8 +217,12 @@
       "sha256": "41b1c9645ffbfa54e7be0a4ca5618b59bbdf302a5759cd607c51a310c4e414c6"
     },
     "data/original69-NIM-functional-tokens.csv": {
-      "bytes": 128202,
-      "sha256": "145162a6d378a9b0a63269e3c8cc459d9152d461a49f0a4d1bcdadd56534a97c"
+      "bytes": 128144,
+      "sha256": "dbb13628cdf205470e25d000060958deddc852394babda8360b55b8dfd045bc9"
+    },
+    "data/presentation-text.json": {
+      "bytes": 40615,
+      "sha256": "7162bba69c389af2cc3ec42f6fb31d99339a7fd85ee254b3812c81942d6ba2d4"
     },
     "data/readable-results.json": {
       "bytes": 90159,
@@ -229,8 +233,8 @@
       "sha256": "616eaf9f5019b267b56ddcb1ebd155f2262b8a1a1790cc6bce0d2fc38f38a59a"
     },
     "data/scenario-comparisons.json": {
-      "bytes": 1553706,
-      "sha256": "f14a9dd7c2cd78bc20372f4e8f8258cc53a05e6bf5c4a1d4736c70b1d1a3388b"
+      "bytes": 1553758,
+      "sha256": "d6e7ad4b13976d5314cd6925e42c4e993773f1825bbc4b6ba6c559825760096c"
     },
     "data/supplementary-arms.csv": {
       "bytes": 5331,
@@ -265,8 +269,8 @@
       "sha256": "ce7a51a530f16102a6990102275adea013da23e62a098909f5cc276157944773"
     },
     "golden/GOLDEN-DATASET.json": {
-      "bytes": 3437196,
-      "sha256": "48c6d4b7fb0f52323ade234659b2aebb025d7fab25315b855108c5e33643a72f"
+      "bytes": 3437270,
+      "sha256": "30e6d181c8430c828bdb1e88e18a8807dcccbacb26538077eca0f047b4b98f0a"
     },
     "golden/neutral-forensics-expected.json": {
       "bytes": 1346,
@@ -289,12 +293,12 @@
       "sha256": "3e7c0cb8650f2ba837eb5c2b1afc388a54ec07314e3ab4a80e3c637c8ee1aa68"
     },
     "index.html": {
-      "bytes": 846,
-      "sha256": "6d20d8fefd1772c17f9e5677ad78957cafbcf199b85564df6d6528ceedeed849"
+      "bytes": 877,
+      "sha256": "8b952876c15072bfd5778eedb659679c2dda2abdacdc1c74aef0c84e17b09268"
     },
     "report.html": {
-      "bytes": 5265524,
-      "sha256": "424539c6511bc0dca6e34e21b64890681a161b782bab9d694e8f4d503d637260"
+      "bytes": 5307029,
+      "sha256": "2ef04bdced53a60ea95c959dde657a6e8ce53ff3841e758e2ac38a31814c3096"
     }
   }
 }

@@ -11,21 +11,21 @@
   "offline": "Extract the HTML ZIP and open nvidia-az-report/index.html. Report data is bundled locally; no inference, cluster credentials or live telemetry connections.",
   "artifacts": {
     "FILE-MANIFEST.json": {
-      "bytes": 11709,
-      "sha256": "4eeffeab2dfef4d00ca9fe0ad0724086ce11a4bdc2e93d3820fa7257716cb3e1"
+      "bytes": 11856,
+      "sha256": "a6e3068ad1ac095ffe8a4ef5d50440b54b7a07c41be6cce2a611b7386ffc7a36"
     },
     "alertzero-customer-brief.pdf": {
-      "bytes": 171160,
-      "sha256": "3c0c73cd514f66669ea6610c8fbd6d23da89636ffac5ab976e68b5bbcad48e49"
+      "bytes": 171437,
+      "sha256": "1dcae60bc5d254ef0cd8e0fa028b679bbc0e2edf79e791dcff789c515f3466a4"
     },
     "alertzero-customer-setup.zip": {
       "bytes": 43451,
-      "sha256": "d036647af517ff196f4d61495c8a0a4818f57a88fbbbf3d550871ace69c41421"
+      "sha256": "61015eea6c0424a7d9a73965a7f3ff989f87fe30c183818d54a4654886cb9c59"
     },
     "alertzero-customer-brief-html.zip": {
-      "bytes": 5937274,
-      "sha256": "6aa295e13d171be45abbcce7a6ed3926bd38ba1a142402ac631bb764eaaedcb6"
+      "bytes": 5965346,
+      "sha256": "9e031c4880da43f6d11c69c6681b62422c71e7b53339fb22cf1b01d6a888296d"
     }
   },
-  "bundle_files": 84
+  "bundle_files": 86
 }
