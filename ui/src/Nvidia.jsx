@@ -7,6 +7,7 @@ import { sitePath } from './site';
 import { NvidiaLightbox, SIDE_BY_SIDE, groupScreenshotScreens } from './NvidiaLightbox';
 import GpuTrafficExplainer from './GpuTrafficExplainer';
 import NvidiaSizing from './NvidiaSizing';
+import { mobileReportStyles } from './mobileReportStyles';
 import publicReportHtml from '../../nvidia/report.html?raw';
 import {
   BackToTop,
@@ -578,7 +579,10 @@ function UpgradedAccordion({ el, id }) {
   // Move the report's own nodes into the accordion so the scripts that look them up by id keep working.
   useLayoutEffect(() => {
     const box = contentRef.current;
-    if (!box) return undefined;
+    // Closed native disclosures keep their nodes out of EUI's measured child
+    // tree until opened. Large raw-evidence panels otherwise all render on
+    // startup, including their nested accordions and ResizeObservers.
+    if (!box || !open) return undefined;
     const nodes = [...el.childNodes].filter((node) => node !== summary);
     let wrapper = null;
     if (el.classList.contains('supplementary-scope')) {
@@ -593,10 +597,16 @@ function UpgradedAccordion({ el, id }) {
     });
     if (wrapper) box.insertBefore(wrapper, box.firstChild);
     return () => {
-      nodes.forEach((node) => el.appendChild(node));
+      // Nested upgrades can insert sibling hosts after this effect runs. Move
+      // the current children back in order so close/reopen cannot strand or
+      // reorder those hosts in EUI's hidden measured tree.
+      const current = [...box.childNodes].flatMap((node) =>
+        node === wrapper ? [...wrapper.childNodes] : [node]
+      );
+      current.forEach((node) => el.appendChild(node));
       wrapper?.remove();
     };
-  }, [el, summary]);
+  }, [el, summary, open]);
   return (
     <EuiAccordion
       id={id}
@@ -644,6 +654,7 @@ function ReportAccordions({ rootRef, ready }) {
       root.querySelectorAll('details').forEach((el) => {
         if (hosts.has(el) || el.hasAttribute('data-upgraded')) return;
         if (el.closest('[hidden], #sizing-legacy, #ui-evidence-lightbox')) return;
+        if (el.parentElement?.closest('details:not([open])')) return;
         if (!el.querySelector(':scope > summary')) return;
         const host = document.createElement('div');
         host.className = 'nvidia-btn-host';
@@ -1029,6 +1040,7 @@ export function Nvidia({ colorMode, onToggleColorMode }) {
         padding-bottom: ${euiTheme.size.m};
       }
     }
+    ${mobileReportStyles(euiTheme)}
   `;
   const reportCss = css`
     color: ${euiTheme.colors.textParagraph};

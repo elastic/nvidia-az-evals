@@ -26,3 +26,13 @@ These checks validate the publication, not a new model configuration or benchmar
 ## Extended presentation audit
 
 See [STYLE-AUDIT.md](STYLE-AUDIT.md) for defects, corrections, exact coverage and limits. All 69 comparison/main evidence panels and all 13 setup stages were exercised. The final preview also passed 760px page-width checks, a 390px full-screen diagram check, empty-filter feedback, EUI selection-state checks, bounded raw-evidence checks and a fresh console check. The 33-page PDF was regenerated and all pages were reviewed in contact sheets. Raw measurements and retained model outputs remain unchanged.
+
+## Mobile loading follow-up — 2 December 2026
+
+- Removed the mobile-only blocking splash and its unguarded session-storage dependency. The report rendered with both storage APIs denied in a sandboxed browser fixture. Color preference storage remains optional and guarded.
+- Deferred nested EUI accordion initialization until its parent evidence disclosure is opened: 23 initial accordions instead of 133 in the preceding live release. This is an initialization count, not a measured memory or latency reduction. Evidence remains available on demand.
+- Repeated the second AD comparison/evidence close-and-reopen cycle three times and the supplementary neutral Forensics cycle twice. Nested hosts, evidence order and shared wrappers were preserved.
+- Actual viewport checks at 320, 390, 430, 768 and 1280 pixels reported matching document widths, with no page-wide horizontal overflow. Long export labels were shortened; filenames and exported data are unchanged.
+- Checked calculator updates, setup Next-stage navigation, light/dark modes and an empty warning/error console in the final preview.
+- HTTP checks found one normal HTTP-to-HTTPS redirect and a direct HTTPS 200 response. No root-page redirect or reload loop was found in source. The reported phone blank/reload behavior was not reproduced as a native browser process restart; verification used narrow Chromium viewports and a storage-denied sandbox, not native Safari.
+- This change does not alter model outputs, measurements, setup files or the PDF. Production UI and offline HTML archive were rebuilt together.
