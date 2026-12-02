@@ -12,7 +12,7 @@
   "artifacts": {
     "FILE-MANIFEST.json": {
       "bytes": 11856,
-      "sha256": "a6e3068ad1ac095ffe8a4ef5d50440b54b7a07c41be6cce2a611b7386ffc7a36"
+      "sha256": "e2405e80638d5bc9da1db4e237bb598bf22d028fc1cefd1c6f663ee623798a4b"
     },
     "alertzero-customer-brief.pdf": {
       "bytes": 171437,
@@ -23,8 +23,8 @@
       "sha256": "61015eea6c0424a7d9a73965a7f3ff989f87fe30c183818d54a4654886cb9c59"
     },
     "alertzero-customer-brief-html.zip": {
-      "bytes": 5965346,
-      "sha256": "9e031c4880da43f6d11c69c6681b62422c71e7b53339fb22cf1b01d6a888296d"
+      "bytes": 5966169,
+      "sha256": "94e3f4a4833c5d9fedadff766a7b6727f8f77376b315857c6af9e216fc1d4317"
     }
   },
   "bundle_files": 86

@@ -13,8 +13,8 @@
       "sha256": "24e99fd7d3d5b6fa108043c6cc366f7bb9bf404f0df22ae227d2861399963074"
     },
     "alertzero-customer-brief.html": {
-      "bytes": 5307029,
-      "sha256": "2ef04bdced53a60ea95c959dde657a6e8ce53ff3841e758e2ac38a31814c3096"
+      "bytes": 5307040,
+      "sha256": "992161ea659c1c15f0527f5a0a7abc18124d0cc249a9f7cb0e11e8b27ce99242"
     },
     "alertzero-customer-brief.pdf": {
       "bytes": 171437,
@@ -294,11 +294,11 @@
     },
     "index.html": {
       "bytes": 877,
-      "sha256": "8b952876c15072bfd5778eedb659679c2dda2abdacdc1c74aef0c84e17b09268"
+      "sha256": "7e6088e3d49271a8fa0f3f42f0e13832ef5d513cc20ec7e33521c7db6784e38b"
     },
     "report.html": {
-      "bytes": 5307029,
-      "sha256": "2ef04bdced53a60ea95c959dde657a6e8ce53ff3841e758e2ac38a31814c3096"
+      "bytes": 5307040,
+      "sha256": "992161ea659c1c15f0527f5a0a7abc18124d0cc249a9f7cb0e11e8b27ce99242"
     }
   }
 }
